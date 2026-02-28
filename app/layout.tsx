@@ -1,23 +1,48 @@
 import type { Metadata } from "next";
-import { Space_Grotesk } from "next/font/google";
+import { Space_Grotesk, Playfair_Display, Inter } from "next/font/google";
 import { ViewTransitions } from "next-view-transitions";
-import { ThemeProvider } from "next-themes";
+import { GeometricBackground } from "@/components/GeometricBackground";
+import { PageTransition } from "@/components/PageTransition";
 import "./globals.css";
 
+// Primary font - Modern and clean for body text
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+// Secondary font - Tech-focused alternative
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
   display: "swap",
 });
 
+// Luxury serif font - For headings and premium feel
+const playfairDisplay = Playfair_Display({
+  variable: "--font-playfair-display",
+  subsets: ["latin"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Harsh Dodiya | Senior Frontend Developer",
-  description: "Senior Frontend Developer with 10+ years of experience. Specializing in React, Next.js, TypeScript, and building exceptional user experiences.",
-  keywords: ["Frontend Developer", "React", "Next.js", "TypeScript", "Portfolio"],
-  authors: [{ name: "Harsh Dodiya" }],
+  title: "Harsh Nitesh Dodiya | Full Stack Developer",
+  description: "Full Stack Developer with expertise in React.js, Next.js, Node.js, and cloud technologies. Building scalable, performant web applications.",
+  keywords: ["Full Stack Developer", "React", "Next.js", "Node.js", "TypeScript", "MongoDB", "Portfolio"],
+  authors: [{ name: "Harsh Nitesh Dodiya" }],
+  viewport: {
+    width: "device-width",
+    initialScale: 1,
+    maximumScale: 5,
+    userScalable: true,
+  },
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0d1117" },
+  ],
   openGraph: {
-    title: "Harsh Dodiya | Senior Frontend Developer",
-    description: "Senior Frontend Developer with 10+ years of experience",
+    title: "Harsh Nitesh Dodiya | Full Stack Developer",
+    description: "Full Stack Developer with expertise in React.js, Next.js, Node.js, and cloud technologies.",
     type: "website",
   },
 };
@@ -28,18 +53,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" scroll-smooth suppressHydrationWarning>
-      <body className={`${spaceGrotesk.variable} font-sans antialiased`}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <ViewTransitions>
+    <html lang="en" className="dark">
+      <body className={`${inter.variable} ${spaceGrotesk.variable} ${playfairDisplay.variable} font-sans antialiased`}>
+        <GeometricBackground />
+        <ViewTransitions>
+          <PageTransition>
             {children}
-          </ViewTransitions>
-        </ThemeProvider>
+          </PageTransition>
+        </ViewTransitions>
       </body>
     </html>
   );

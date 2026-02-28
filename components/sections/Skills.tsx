@@ -1,32 +1,26 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import { skills } from "@/lib/data";
 import {
   Code,
   Server,
   Wrench,
   Palette,
+  Database,
+  Cloud,
   Atom,
   Triangle,
   FileCode,
-  Sparkles,
-  Smartphone,
   Globe,
   Zap,
   Plug,
-  Hexagon,
   GitBranch,
-  Package,
   PenTool,
-  CheckCircle,
   type LucideIcon,
 } from "lucide-react";
 import { motion } from "framer-motion";
 
-// Icon mapping
 const iconMap: Record<string, LucideIcon> = {
   Atom,
   Triangle,
@@ -36,148 +30,137 @@ const iconMap: Record<string, LucideIcon> = {
   Server,
   Zap,
   Plug,
-  Hexagon,
   GitBranch,
-  Package,
   PenTool,
   Palette,
-  Sparkles,
-  Smartphone,
-  UniversalAccess: CheckCircle,
+  Database,
+  Box: Database,
+  Cloud,
+  Terminal: Code,
 };
 
 const categoryConfig = [
-  { key: "frontend" as const, title: "Frontend", icon: Code, color: "text-blue-500", progressColor: "var(--progress-1)" },
-  { key: "backend" as const, title: "Backend", icon: Server, color: "text-green-500", progressColor: "var(--progress-2)" },
-  { key: "tools" as const, title: "Tools", icon: Wrench, color: "text-purple-500", progressColor: "var(--progress-3)" },
-  { key: "design" as const, title: "Design", icon: Palette, color: "text-pink-500", progressColor: "var(--progress-4)" },
+  { key: "frontend" as const, title: "Frontend Development", icon: Code, description: "Building modern, responsive user interfaces" },
+  { key: "backend" as const, title: "Backend Development", icon: Server, description: "Server-side logic and APIs" },
+  { key: "database" as const, title: "Databases", icon: Database, description: "Data storage and management" },
+  { key: "devops" as const, title: "DevOps & Cloud", icon: Cloud, description: "Deployment and infrastructure" },
+  { key: "tools" as const, title: "Tools & Software", icon: Wrench, description: "Development tools and platforms" },
 ];
 
 export function Skills() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-      },
-    },
-  };
-
   return (
-    <section className="py-16 relative geometric-pattern bg-white dark:bg-zinc-950">
-      <div className="container mx-auto px-4">
-        <div className="max-w-6xl mx-auto">
+    <section className="py-16 sm:py-20 md:py-24 bg-navy-lighter relative overflow-hidden">
+      {/* Background gold accents */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-1/3 right-1/4 w-64 h-64 sm:w-80 sm:h-80 bg-gold/5 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-1/3 left-1/4 w-64 h-64 sm:w-80 sm:h-80 bg-gold/5 rounded-full blur-3xl"></div>
+      </div>
+
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-5xl mx-auto">
           {/* Section Header */}
-          <div className="text-center mb-12">
-            <motion.h2
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="text-3xl font-bold text-white mb-3"
-            >
-              Skills & Technologies
-            </motion.h2>
-            <Separator className="w-16 h-0.5 bg-white mx-auto" />
-          </div>
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="mb-8 sm:mb-12"
+          >
+            <span className="text-gradient-luxury text-[10px] sm:text-xs font-bold tracking-[0.15em] sm:tracking-[0.2em] uppercase mb-2 sm:mb-3 block text-glow-subtle">Expertise</span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gradient-premium mb-3 sm:mb-4">Skills & Technologies</h2>
+            <div className="w-12 sm:w-16 h-1 bg-gradient-luxury rounded-full gold-glow"></div>
+          </motion.div>
 
           {/* Skills Grid */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="grid md:grid-cols-2 gap-6"
-          >
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {categoryConfig.map((category) => {
               const categorySkills = skills[category.key];
               const Icon = category.icon;
 
-              return (
-                <motion.div key={category.key} variants={itemVariants}>
-                  <Card className="bg-white dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all hover:scale-[1.02] h-full shadow-sm dark:shadow-none">
-                    <CardHeader>
-                      <CardTitle className="flex items-center gap-3 text-zinc-900 dark:text-white">
-                        <div className={`p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 ${category.color}`}>
-                          <Icon className="h-5 w-5" />
-                        </div>
-                        {category.title}
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="space-y-4">
-                        {categorySkills.map((skill, index) => {
-                          const SkillIcon = iconMap[skill.icon] || Code;
-                          const progressColor = [
-                            "from-blue-500 to-cyan-400",
-                            "from-green-500 to-emerald-400",
-                            "from-purple-500 to-pink-400",
-                            "from-pink-500 to-rose-400"
-                          ][index % 4];
+              if (!categorySkills) return null;
 
-                          return (
-                            <div key={skill.name}>
-                              <div className="flex items-center gap-3 mb-2">
-                                <div className="p-1.5 bg-zinc-100 dark:bg-zinc-800 rounded-lg border border-zinc-200 dark:border-zinc-700">
-                                  <SkillIcon className="h-4 w-4 text-zinc-700 dark:text-zinc-400" />
+              return (
+                <motion.div
+                  key={category.key}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5 }}
+                  className="md:col-span-1"
+                >
+                  <div className="glass-card glass-card-hover luxury-border-animated rounded-2xl p-5 sm:p-7 h-full">
+                    <div className="flex items-center gap-3 sm:gap-4 mb-5 sm:mb-6">
+                      <div className="p-2 sm:p-3 rounded-xl bg-gold/10 text-gold gold-glow shadow-lg border border-gold/20">
+                        <Icon className="h-4 w-4 sm:h-5 sm:w-5 icon-gold" />
+                      </div>
+                      <div>
+                        <h3 className="text-lg sm:text-xl font-bold text-foreground">
+                          {category.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-muted-foreground hidden sm:block">
+                          {category.description}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="space-y-3 sm:space-y-5">
+                      {categorySkills.map((skill, index) => {
+                        const SkillIcon = iconMap[skill.icon] || Code;
+
+                        return (
+                          <div key={skill.name}>
+                            <div className="flex items-center gap-3 sm:gap-4 mb-2">
+                              <div className="p-1.5 sm:p-2 bg-gold/10 rounded-xl border border-gold/20 icon-gold flex-shrink-0">
+                                <SkillIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-gold" />
+                              </div>
+                              <div className="flex-1 min-w-0">
+                                <div className="flex items-center justify-between mb-1.5 sm:mb-2">
+                                  <span className="text-sm sm:text-base font-semibold text-foreground truncate">
+                                    {skill.name}
+                                  </span>
+                                  <span className="text-xs sm:text-sm text-gold font-medium icon-glow-subtle flex-shrink-0">
+                                    {skill.level}%
+                                  </span>
                                 </div>
-                                <div className="flex-1">
-                                  <div className="flex items-center justify-between mb-1">
-                                    <span className="text-sm text-zinc-900 dark:text-zinc-100 font-medium">
-                                      {skill.name}
-                                    </span>
-                                    <span className="text-xs text-zinc-600 dark:text-zinc-400">
-                                      {skill.level}%
-                                    </span>
-                                  </div>
-                                  <div className="h-2 bg-zinc-200 dark:bg-zinc-800 rounded-full overflow-hidden">
-                                    <motion.div
-                                      initial={{ width: 0 }}
-                                      animate={{ width: `${skill.level}%` }}
-                                      transition={{ duration: 1, delay: 0.3 + index * 0.1 }}
-                                      className={`h-full rounded-full bg-gradient-to-r ${progressColor}`}
-                                    />
-                                  </div>
+                                <div className="h-1.5 sm:h-2 bg-gold/10 rounded-full overflow-hidden border border-gold/10">
+                                  <motion.div
+                                    initial={{ width: 0 }}
+                                    animate={{ width: `${skill.level}%` }}
+                                    transition={{ duration: 1, delay: 0.3 + index * 0.05 }}
+                                    className="h-full progress-gold rounded-full"
+                                  />
                                 </div>
                               </div>
                             </div>
-                          );
-                        })}
-                      </div>
-                    </CardContent>
-                  </Card>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
                 </motion.div>
               );
             })}
-          </motion.div>
+          </div>
 
           {/* Additional Info */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 1 }}
-            className="mt-12 text-center"
+            transition={{ delay: 0.8 }}
+            className="mt-8 sm:mt-12 text-center"
           >
-            <p className="text-zinc-600 dark:text-zinc-400 text-sm">
-              Always learning and adapting to new technologies. Currently exploring{" "}
-              <Badge variant="secondary" className="mx-1 text-zinc-700 dark:text-zinc-300 text-xs">
-                Rust
+            <div className="inline-flex items-center gap-2 sm:gap-3 glass-card luxury-border rounded-2xl px-4 sm:px-6 py-3 sm:py-4 gold-glow flex-wrap justify-center">
+              <p className="text-muted-foreground text-sm sm:text-base">
+                Always learning and adapting to new technologies. Currently exploring{" "}
+              </p>
+              <Badge className="badge-gold px-2 sm:px-3 py-1 text-xs sm:text-sm font-semibold">
+                AWS
               </Badge>
-              {" "}and{" "}
-              <Badge variant="secondary" className="mx-1 text-zinc-700 dark:text-zinc-300 text-xs">
-                WebAssembly
+              <Badge className="badge-gold px-2 sm:px-3 py-1 text-xs sm:text-sm font-semibold">
+                Docker
               </Badge>
-            </p>
+              <Badge className="badge-gold px-2 sm:px-3 py-1 text-xs sm:text-sm font-semibold">
+                System Design
+              </Badge>
+            </div>
           </motion.div>
         </div>
       </div>

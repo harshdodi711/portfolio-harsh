@@ -3,9 +3,9 @@ import { Navigation } from "@/components/Navigation";
 
 export default function ProjectsPage() {
   return (
-    <main className="min-h-screen bg-white dark:bg-zinc-950">
-      <Projects />
+    <main className="min-h-screen bg-gradient-luxury-subtle">
       <Navigation />
+      <Projects />
     </main>
   );
 }

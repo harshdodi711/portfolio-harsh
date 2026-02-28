@@ -1,9 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import { bucketList } from "@/lib/data";
 import { Check, Circle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -24,36 +22,42 @@ export function BucketList() {
   const completionPercentage = Math.round((completedCount / totalCount) * 100);
 
   return (
-    <section className="py-16 relative bg-white dark:bg-zinc-950">
-      <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto">
+    <section className="py-24 bg-navy relative overflow-hidden">
+      {/* Background gold accents */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gold/5 rounded-full blur-3xl"></div>
+      </div>
+
+      <div className="container mx-auto px-6 lg:px-8 relative z-10">
+        <div className="max-w-3xl mx-auto">
           {/* Section Header */}
-          <div className="text-center mb-12">
-            <motion.h2
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="text-3xl font-bold text-zinc-900 dark:text-white mb-3"
-            >
-              Bucket List
-            </motion.h2>
-            <Separator className="w-16 h-0.5 bg-zinc-900 dark:bg-white mx-auto" />
-            <p className="text-zinc-600 dark:text-zinc-400 mt-4 text-sm">
-              Things I want to achieve. {completedCount} of {totalCount} completed so far!
-            </p>
-            <Badge variant="secondary" className="mt-4 bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
-              {completionPercentage}% Complete
-            </Badge>
-          </div>
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="mb-12"
+          >
+            <span className="text-gradient-luxury text-xs font-bold tracking-[0.2em] uppercase mb-3 block text-glow-subtle">Goals</span>
+            <h2 className="text-4xl md:text-5xl font-bold text-gradient-premium mb-4">Bucket List</h2>
+            <div className="w-16 h-1 bg-gradient-luxury rounded-full gold-glow"></div>
+            <div className="flex items-center gap-4 mt-4">
+              <p className="text-muted-foreground text-base">
+                {completedCount} of {totalCount} completed
+              </p>
+              <Badge className="badge-gold text-sm px-3 py-1 font-semibold">
+                {completionPercentage}%
+              </Badge>
+            </div>
+          </motion.div>
 
           {/* Progress Bar */}
           <div className="mb-12">
-            <div className="h-2 bg-zinc-200 dark:bg-zinc-800 rounded-full overflow-hidden">
+            <div className="h-2 bg-muted rounded-full overflow-hidden border border-gold/20">
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: `${completionPercentage}%` }}
                 transition={{ duration: 1, ease: "easeOut" }}
-                className="h-full bg-gradient-to-r from-zinc-400 to-zinc-900 dark:from-zinc-600 dark:to-white rounded-full"
+                className="h-full progress-gold rounded-full"
               />
             </div>
           </div>
@@ -64,84 +68,72 @@ export function BucketList() {
               {items.map((item, index) => (
                 <motion.div
                   key={item.id}
-                  initial={{ opacity: 0, scale: 0.9 }}
+                  initial={{ opacity: 0, scale: 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ delay: index * 0.05 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ delay: index * 0.03 }}
                 >
-                  <Card
+                  <div
                     onClick={() => toggleItem(item.id)}
-                    className={`bg-white dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 transition-all cursor-pointer hover:scale-[1.02] ${
-                      item.completed ? "opacity-75" : "hover:border-zinc-300 dark:hover:border-zinc-700"
-                    } shadow-sm dark:shadow-none`}
+                    className={`glass-card rounded-xl p-4 cursor-pointer transition-all hover:scale-[1.01] border border-gold/10 ${
+                      item.completed ? "opacity-50" : ""
+                    }`}
                   >
-                    <CardContent className="pt-6">
-                      <div className="flex items-start gap-4">
-                        {/* Checkbox */}
-                        <div
-                          className={`mt-0.5 flex-shrink-0 transition-all ${
-                            item.completed ? "text-green-500" : "text-zinc-400 dark:text-zinc-600"
-                          }`}
-                        >
-                          <AnimatePresence mode="wait">
-                            {item.completed ? (
-                              <motion.div
-                                key="check"
-                                initial={{ scale: 0, rotate: -90 }}
-                                animate={{ scale: 1, rotate: 0 }}
-                                exit={{ scale: 0, rotate: 90 }}
-                                transition={{ duration: 0.2, type: "spring" }}
-                              >
-                                <Check className="h-5 w-5" />
-                              </motion.div>
-                            ) : (
-                              <motion.div
-                                key="circle"
-                                initial={{ scale: 0 }}
-                                animate={{ scale: 1 }}
-                                exit={{ scale: 0 }}
-                                transition={{ duration: 0.2 }}
-                              >
-                                <Circle className="h-5 w-5" />
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                        </div>
-
-                        {/* Text */}
-                        <div className="flex-1">
-                          <motion.p
-                            key={item.completed ? "completed" : "pending"}
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            className={`text-sm leading-relaxed transition-all ${
-                              item.completed
-                                ? "text-zinc-400 dark:text-zinc-500 line-through"
-                                : "text-zinc-700 dark:text-zinc-300"
-                            }`}
-                          >
-                            {item.text}
-                          </motion.p>
-                        </div>
+                    <div className="flex items-start gap-3">
+                      {/* Checkbox */}
+                      <div className={`flex-shrink-0 ${item.completed ? "text-gold" : "text-muted-foreground/20"}`}>
+                        <AnimatePresence mode="wait">
+                          {item.completed ? (
+                            <motion.div
+                              key="check"
+                              initial={{ scale: 0, rotate: -90 }}
+                              animate={{ scale: 1, rotate: 0 }}
+                              exit={{ scale: 0, rotate: 90 }}
+                              transition={{ duration: 0.2 }}
+                              className="icon-gold"
+                            >
+                              <Check className="h-4 w-4" />
+                            </motion.div>
+                          ) : (
+                            <motion.div
+                              key="circle"
+                              initial={{ scale: 0 }}
+                              animate={{ scale: 1 }}
+                              exit={{ scale: 0 }}
+                              transition={{ duration: 0.2 }}
+                            >
+                              <Circle className="h-4 w-4" />
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
                       </div>
-                    </CardContent>
-                  </Card>
+
+                      {/* Text */}
+                      <p className={`text-sm leading-relaxed flex-1 ${
+                        item.completed
+                          ? "text-muted-foreground/40 line-through"
+                          : "text-foreground"
+                      }`}>
+                        {item.text}
+                      </p>
+                    </div>
+                  </div>
                 </motion.div>
               ))}
             </AnimatePresence>
           </div>
 
-          {/* Fun Note */}
-          <motion.div
+          {/* Quote */}
+          <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.8 }}
-            className="mt-12 text-center"
+            transition={{ delay: 0.6 }}
+            className="mt-16 text-center text-muted-foreground text-base italic leading-relaxed max-w-lg mx-auto"
           >
-            <p className="text-zinc-500 dark:text-zinc-500 text-xs italic">
-              "The only limit to our realization of tomorrow is our doubts of today." - Franklin D. Roosevelt
-            </p>
-          </motion.div>
+            "The only limit to our realization of tomorrow is our doubts of today."
+            <br />
+            <span className="text-sm text-gold font-semibold">— Franklin D. Roosevelt</span>
+          </motion.p>
         </div>
       </div>
     </section>

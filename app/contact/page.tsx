@@ -3,9 +3,9 @@ import { Navigation } from "@/components/Navigation";
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-white dark:bg-zinc-950">
-      <Contact />
+    <main className="min-h-screen bg-gradient-luxury-subtle">
       <Navigation />
+      <Contact />
     </main>
   );
 }

@@ -3,9 +3,9 @@ import { Navigation } from "@/components/Navigation";
 
 export default function SkillsPage() {
   return (
-    <main className="min-h-screen bg-white dark:bg-zinc-950">
-      <Skills />
+    <main className="min-h-screen bg-gradient-luxury-subtle">
       <Navigation />
+      <Skills />
     </main>
   );
 }

@@ -1,147 +1,160 @@
 "use client";
 
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import { projects } from "@/lib/data";
 import { ExternalLink, Github } from "lucide-react";
-import Image from "next/image";
+import { motion } from "framer-motion";
 
 export function Projects() {
   const featuredProjects = projects.filter((p) => p.featured);
   const otherProjects = projects.filter((p) => !p.featured);
 
   return (
-    <section id="projects" className="py-24 relative bg-white dark:bg-zinc-950">
-      <div className="container mx-auto px-4">
+    <section className="py-24 bg-navy relative overflow-hidden">
+      {/* Background gold accents */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gold/5 rounded-full blur-3xl"></div>
+      </div>
+
+      <div className="container mx-auto px-6 lg:px-8 relative z-10">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-zinc-900 dark:text-white mb-4">Featured Projects</h2>
-            <Separator className="w-20 h-1 bg-zinc-900 dark:bg-white mx-auto" />
-            <p className="text-zinc-600 dark:text-zinc-400 mt-4 max-w-2xl mx-auto">
-              A selection of projects I've built. Each project was crafted with attention to detail,
-              performance, and user experience.
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="mb-12"
+          >
+            <span className="text-gradient-luxury text-xs font-bold tracking-[0.2em] uppercase mb-3 block text-glow-subtle">Featured Work</span>
+            <h2 className="text-4xl md:text-5xl font-bold text-gradient-premium mb-4">Projects</h2>
+            <div className="w-16 h-1 bg-gradient-luxury rounded-full gold-glow"></div>
+            <p className="text-muted-foreground mt-6 max-w-2xl text-lg">
+              A selection of projects I've built with attention to detail, performance, and user experience.
             </p>
-          </div>
+          </motion.div>
 
           {/* Featured Projects */}
-          <div className="grid md:grid-cols-2 gap-6 mb-12">
-            {featuredProjects.map((project) => (
-              <Card
+          <div className="grid md:grid-cols-2 gap-8 mb-16">
+            {featuredProjects.map((project, index) => (
+              <motion.div
                 key={project.id}
-                className="bg-white dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all hover:scale-[1.02] group overflow-hidden shadow-sm dark:shadow-none"
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1, duration: 0.5 }}
               >
-                {/* Project Image */}
-                <div className="relative aspect-video bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
-                  <div className="absolute inset-0 flex items-center justify-center text-zinc-400 dark:text-zinc-700">
-                    <span className="text-6xl opacity-20 group-hover:opacity-40 transition-opacity">
-                      📁
-                    </span>
+                <div className="glass-card glass-card-hover luxury-border-animated rounded-2xl overflow-hidden h-full flex flex-col">
+                  {/* Project Image placeholder */}
+                  <div className="aspect-video bg-gradient-to-br from-gold/10 via-gold/5 to-gold-light/5 flex items-center justify-center border-b border-gold/20 relative overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-br from-gold/5 via-transparent to-transparent"></div>
+                    <span className="text-5xl opacity-40 relative z-10">📁</span>
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 dark:from-zinc-900 to-transparent opacity-60" />
+
+                  <div className="p-7 flex-1 flex flex-col">
+                    <h3 className="text-xl font-bold text-foreground mb-2">
+                      {project.title}
+                    </h3>
+                    <p className="text-muted-foreground text-base mb-5 flex-1 leading-relaxed">
+                      {project.description}
+                    </p>
+
+                    <div className="flex flex-wrap gap-2 mb-5">
+                      {project.technologies.map((tech) => (
+                        <Badge key={tech} className="badge-gold px-3 py-1 font-medium hover:text-gold transition-colors cursor-default">
+                          {tech}
+                        </Badge>
+                      ))}
+                    </div>
+
+                    <div className="flex gap-3">
+                      <Button className="flex-1 btn-luxury rounded-xl h-11 text-sm font-semibold">
+                        <ExternalLink className="h-4 w-4 mr-2" />
+                        Live Demo
+                      </Button>
+                      <Button variant="outline" className="btn-luxury-outline rounded-xl h-11 px-4">
+                        <Github className="h-5 w-5 icon-gold" />
+                      </Button>
+                    </div>
+                  </div>
                 </div>
-
-                <CardHeader>
-                  <CardTitle className="text-xl text-zinc-900 dark:text-white group-hover:text-zinc-700 dark:group-hover:text-zinc-300 transition-colors">
-                    {project.title}
-                  </CardTitle>
-                  <CardDescription className="text-zinc-600 dark:text-zinc-400 line-clamp-2">
-                    {project.description}
-                  </CardDescription>
-                </CardHeader>
-
-                <CardContent>
-                  <div className="flex flex-wrap gap-2">
-                    {project.technologies.map((tech) => (
-                      <Badge key={tech} variant="secondary" className="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
-                        {tech}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-
-                <CardFooter className="flex gap-3">
-                  <Button size="sm" className="bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-700 dark:hover:bg-zinc-200 rounded-full flex-1">
-                    <ExternalLink className="mr-2 h-4 w-4" />
-                    Live Demo
-                  </Button>
-                  <Button size="sm" variant="outline" className="border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-full">
-                    <Github className="h-4 w-4" />
-                  </Button>
-                </CardFooter>
-              </Card>
+              </motion.div>
             ))}
           </div>
 
           {/* Other Projects */}
           <div className="mt-16">
-            <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-8 text-center">More Projects</h3>
+            <h3 className="text-2xl font-bold text-foreground mb-8 flex items-center gap-3">
+              <span className="w-10 h-0.5 bg-gradient-luxury rounded-full gold-glow"></span>
+              More Projects
+            </h3>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {otherProjects.map((project) => (
-                <Card
+              {otherProjects.map((project, index) => (
+                <motion.div
                   key={project.id}
-                  className="bg-white dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all hover:scale-[1.02] group shadow-sm dark:shadow-none"
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.2 + index * 0.04 }}
                 >
-                  <CardHeader>
-                    <CardTitle className="text-lg text-zinc-900 dark:text-white group-hover:text-zinc-700 dark:group-hover:text-zinc-300 transition-colors">
+                  <div className="glass-card glass-card-hover rounded-2xl p-6 h-full flex flex-col border border-gold/10">
+                    <h4 className="text-lg font-bold text-foreground mb-3">
                       {project.title}
-                    </CardTitle>
-                    <CardDescription className="text-sm text-zinc-600 dark:text-zinc-400 line-clamp-3">
+                    </h4>
+                    <p className="text-muted-foreground text-base mb-4 flex-1 leading-relaxed">
                       {project.description}
-                    </CardDescription>
-                  </CardHeader>
+                    </p>
 
-                  <CardContent>
-                    <div className="flex flex-wrap gap-2 mb-4">
+                    <div className="flex flex-wrap gap-2 mb-5">
                       {project.technologies.slice(0, 3).map((tech) => (
-                        <Badge key={tech} variant="secondary" className="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">
+                        <Badge key={tech} className="bg-gold/5 text-muted-foreground border border-gold/20 text-sm px-2 py-0.5 hover:text-gold hover:bg-gold/10 transition-colors cursor-default">
                           {tech}
                         </Badge>
                       ))}
                       {project.technologies.length > 3 && (
-                        <Badge variant="secondary" className="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-500">
+                        <Badge className="bg-muted text-muted-foreground border-0 text-sm px-2 py-0.5">
                           +{project.technologies.length - 3}
                         </Badge>
                       )}
                     </div>
-                  </CardContent>
 
-                  <CardFooter className="flex gap-2">
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      className="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 flex-1"
-                    >
-                      <ExternalLink className="mr-2 h-3 w-3" />
-                      View
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      className="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800"
-                    >
-                      <Github className="h-4 w-4" />
-                    </Button>
-                  </CardFooter>
-                </Card>
+                    <div className="flex gap-2">
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        className="flex-1 text-muted-foreground hover:text-gold hover:bg-gold/5 h-9 text-sm font-medium"
+                      >
+                        <ExternalLink className="h-4 w-4 mr-1" />
+                        View
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        className="text-muted-foreground hover:text-gold hover:bg-gold/5 h-9 px-2"
+                      >
+                        <Github className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                </motion.div>
               ))}
             </div>
           </div>
 
           {/* CTA */}
-          <div className="mt-16 text-center">
-            <p className="text-zinc-600 dark:text-zinc-400 mb-4">Want to see more?</p>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5 }}
+            className="mt-16 text-center"
+          >
+            <p className="text-muted-foreground mb-5 text-lg">Want to see more of my work?</p>
             <Button
-              variant="outline"
-              className="border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-full"
+              className="btn-luxury rounded-xl h-11 px-8 font-semibold"
               onClick={() => window.open("https://github.com/harshdodiya", "_blank")}
             >
-              <Github className="mr-2 h-4 w-4" />
+              <Github className="h-4 w-4 mr-2" />
               View GitHub Profile
             </Button>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

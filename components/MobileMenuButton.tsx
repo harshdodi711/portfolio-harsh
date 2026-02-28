@@ -1,31 +1,20 @@
 "use client";
 
 import { Menu } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 interface MobileMenuButtonProps {
   onClick: () => void;
 }
 
 export function MobileMenuButton({ onClick }: MobileMenuButtonProps) {
-  const handleClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    console.log("Menu button clicked!");
-    onClick();
-  };
-
   return (
     <button
-      onClick={handleClick}
-      className={cn(
-        "fixed top-4 left-4 z-[10] md:hidden p-4 bg-zinc-900 backdrop-blur-xl border-2 border-zinc-700 rounded-xl shadow-2xl",
-        "hover:bg-zinc-800 hover:border-zinc-600 active:scale-95 transition-all duration-200 cursor-pointer"
-      )}
+      onClick={onClick}
+      className="fixed top-4 sm:top-5 left-4 sm:left-5 z-40 p-3 glass-card border border-gold-500/30 rounded-xl hover:border-gold-500 hover:shadow-gold-glow hover:scale-105 transition-all group tap-target flex lg:!hidden"
       aria-label="Open menu"
       type="button"
     >
-      <Menu className="h-6 w-6 text-white" />
+      <Menu className="h-5 w-5 text-foreground group-hover:text-gold-500 group-hover:icon-gold transition-all" />
     </button>
   );
 }

@@ -1,18 +1,14 @@
 "use client";
 
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import { contactInfo, personalInfo } from "@/lib/data";
+import { contactInfo } from "@/lib/data";
 import {
   Mail,
   Linkedin,
   Github,
   Twitter,
   Send,
-  MapPin,
-  Clock,
-  Sparkles,
+  Phone,
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -23,192 +19,185 @@ const socialIcons = {
 };
 
 export function Contact() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-      },
-    },
-  };
-
   return (
-    <section className="py-16 relative bg-white dark:bg-zinc-950">
-      <div className="container mx-auto px-4">
+    <section className="py-24 bg-navy-lighter relative overflow-hidden">
+      {/* Background gold accents */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute bottom-0 right-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl"></div>
+        <div className="absolute top-0 left-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl"></div>
+      </div>
+
+      <div className="container mx-auto px-6 lg:px-8 relative z-10">
         <div className="max-w-4xl mx-auto">
           {/* Section Header */}
-          <div className="text-center mb-12">
-            <motion.h2
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="text-3xl font-bold text-zinc-900 dark:text-white mb-3"
-            >
-              Get In Touch
-            </motion.h2>
-            <Separator className="w-16 h-0.5 bg-zinc-900 dark:bg-white mx-auto" />
-            <p className="text-zinc-600 dark:text-zinc-400 mt-4 text-sm">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="mb-12"
+          >
+            <span className="text-gradient-luxury text-xs font-bold tracking-[0.2em] uppercase mb-3 block text-glow-subtle">Get In Touch</span>
+            <h2 className="text-4xl md:text-5xl font-bold text-gradient-premium mb-4">Let's Connect</h2>
+            <div className="w-16 h-1 bg-gradient-luxury rounded-full gold-glow"></div>
+            <p className="text-muted-foreground mt-6 text-lg">
               Have a project in mind or just want to chat? I'd love to hear from you.
             </p>
-          </div>
+          </motion.div>
 
           {/* Contact Cards */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="grid md:grid-cols-2 gap-6 mb-12"
-          >
+          <div className="grid md:grid-cols-2 gap-6 mb-10">
             {/* Email Card */}
-            <motion.div variants={itemVariants}>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 }}
+            >
               <a href={`mailto:${contactInfo.email}`}>
-                <Card className="bg-white dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all hover:scale-[1.02] h-full group cursor-pointer shadow-sm dark:shadow-none">
-                  <CardContent className="pt-8 pb-8">
-                    <div className="flex items-start gap-4">
-                      <motion.div
-                        whileHover={{ rotate: 15, scale: 1.1 }}
-                        transition={{ type: "spring", stiffness: 300 }}
-                        className="p-3 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-xl border border-blue-500/30"
-                      >
-                        <Mail className="h-6 w-6 text-blue-500" />
-                      </motion.div>
-                      <div className="flex-1 min-w-0">
-                        <h3 className="text-lg font-semibold text-zinc-900 dark:text-white mb-2">
-                          Send me an email
-                        </h3>
-                        <p className="text-zinc-600 dark:text-zinc-400 text-sm break-all">
-                          {contactInfo.email}
-                        </p>
-                      </div>
+                <div className="glass-card glass-card-hover luxury-border-animated rounded-2xl p-8 cursor-pointer h-full group">
+                  <div className="flex items-start gap-5">
+                    <div className="p-4 bg-gold/10 rounded-2xl group-hover:bg-gold/20 transition-colors icon-gold">
+                      <Mail className="h-6 w-6 text-gold" />
                     </div>
-                  </CardContent>
-                </Card>
-              </a>
-            </motion.div>
-
-            {/* Availability Card */}
-            <motion.div variants={itemVariants}>
-              <Card className="bg-white dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 h-full shadow-sm dark:shadow-none">
-                <CardContent className="pt-8 pb-8">
-                  <div className="flex items-start gap-4">
-                    <motion.div
-                      whileHover={{ rotate: -15, scale: 1.1 }}
-                      transition={{ type: "spring", stiffness: 300 }}
-                      className="p-3 bg-gradient-to-br from-green-500/20 to-emerald-500/20 rounded-xl border border-green-500/30"
-                    >
-                      <Send className="h-6 w-6 text-green-500" />
-                    </motion.div>
-                    <div className="flex-1 min-w-0">
-                      <h3 className="text-lg font-semibold text-zinc-900 dark:text-white mb-2">
-                        Availability
+                    <div>
+                      <h3 className="text-lg font-bold text-foreground mb-2">
+                        Send Email
                       </h3>
-                      <div className="flex items-center gap-2 mb-1">
-                        <motion.div
-                          animate={{
-                            scale: [1, 1.2, 1],
-                            opacity: [1, 0.5, 1],
-                          }}
-                          transition={{
-                            duration: 2,
-                            repeat: Infinity,
-                            ease: "easeInOut",
-                          }}
-                          className="w-2 h-2 bg-green-500 rounded-full"
-                        />
-                        <p className="text-zinc-700 dark:text-zinc-300 text-sm font-medium">
-                          {contactInfo.availability}
-                        </p>
-                      </div>
-                      <p className="text-zinc-500 dark:text-zinc-500 text-xs">
-                        Response time: Usually within 24 hours
+                      <p className="text-gold-500 text-base">
+                        {contactInfo.email}
                       </p>
                     </div>
                   </div>
-                </CardContent>
-              </Card>
+                </div>
+              </a>
             </motion.div>
-          </motion.div>
+
+            {/* Phone Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.15 }}
+            >
+              <a href={`tel:${contactInfo.phone}`}>
+                <div className="glass-card glass-card-hover luxury-border-animated rounded-2xl p-8 cursor-pointer h-full group">
+                  <div className="flex items-start gap-5">
+                    <div className="p-4 bg-gold/10 rounded-2xl group-hover:bg-gold/20 transition-colors icon-gold">
+                      <Phone className="h-6 w-6 text-gold" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold text-foreground mb-2">
+                        Call Me
+                      </h3>
+                      <p className="text-gold-500 text-base font-medium">
+                        {contactInfo.phone}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </motion.div>
+          </div>
+
+          {/* Availability & Location */}
+          <div className="grid md:grid-cols-2 gap-6 mb-10">
+            {/* Availability Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+            >
+              <div className="glass-card luxury-border rounded-2xl p-8 h-full">
+                <div className="flex items-start gap-5">
+                  <div className="p-4 bg-gold/10 rounded-2xl gold-glow">
+                    <Send className="h-6 w-6 text-gold icon-gold" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-foreground mb-2">
+                      Availability
+                    </h3>
+                    <div className="flex items-center gap-3">
+                      <div className="w-3 h-3 rounded-full bg-gold-500 animate-pulse gold-glow-strong"></div>
+                      <p className="text-foreground text-base font-medium">
+                        {contactInfo.availability}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Location Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.25 }}
+            >
+              <div className="glass-card luxury-border rounded-2xl p-8 h-full">
+                <div className="flex items-start gap-5">
+                  <div className="p-4 bg-gold/10 rounded-2xl gold-glow">
+                    <Send className="h-6 w-6 text-gold icon-gold" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-foreground mb-2">
+                      Location
+                    </h3>
+                    <p className="text-foreground text-base font-medium">
+                      {contactInfo.location}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
 
           {/* Social Links */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
+            transition={{ delay: 0.2 }}
             className="mb-12"
           >
-            <Card className="bg-white dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 shadow-sm dark:shadow-none">
-              <CardContent className="pt-8 pb-8">
-                <div className="flex items-center justify-center gap-2 mb-6">
-                  <Sparkles className="h-5 w-5 text-zinc-500" />
-                  <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">
-                    Connect with me
-                  </h3>
-                  <Sparkles className="h-5 w-5 text-zinc-500" />
-                </div>
-                <div className="grid grid-cols-3 gap-4">
-                  {contactInfo.socials.map((social) => {
-                    const Icon = socialIcons[social.name as keyof typeof socialIcons];
-                    return (
-                      <motion.a
-                        key={social.name}
-                        href={social.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        whileHover={{ scale: 1.05, y: -5 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="group"
-                      >
-                        <div className="p-6 bg-zinc-100 dark:bg-zinc-800/50 rounded-xl border border-zinc-200 dark:border-zinc-700 hover:border-zinc-300 dark:hover:border-zinc-600 transition-all text-center">
-                          <Icon className="h-8 w-8 text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors mx-auto mb-2" />
-                          <p className="text-xs text-zinc-600 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-300 transition-colors">
-                            {social.name}
-                          </p>
-                        </div>
-                      </motion.a>
-                    );
-                  })}
-                </div>
-              </CardContent>
-            </Card>
+            <div className="glass-card luxury-border rounded-2xl p-8 gold-glow">
+              <p className="text-base font-semibold text-foreground mb-6 text-center">
+                Connect with me
+              </p>
+              <div className="grid grid-cols-3 gap-4">
+                {contactInfo.socials.map((social) => {
+                  const Icon = socialIcons[social.name as keyof typeof socialIcons];
+                  return (
+                    <a
+                      key={social.name}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group"
+                    >
+                      <div className="p-5 bg-card border border-gold/30 rounded-2xl hover:border-gold hover:bg-gold/5 transition-all text-center">
+                        <Icon className="h-7 w-7 text-muted-foreground group-hover:text-gold group-hover:scale-110 transition-all mx-auto mb-2 icon-gold" />
+                        <p className="text-sm text-muted-foreground group-hover:text-foreground transition-colors">
+                          {social.name}
+                        </p>
+                      </div>
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
           </motion.div>
 
           {/* CTA Button */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.6, type: "spring", stiffness: 200 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
             className="text-center"
           >
             <Button
               size="lg"
-              className="bg-zinc-900 text-white dark:bg-white dark:text-black hover:bg-zinc-700 dark:hover:bg-zinc-200 px-8 rounded-full group"
+              className="btn-luxury px-10 h-14 rounded-xl font-semibold text-lg"
               onClick={() => (window.location.href = `mailto:${contactInfo.email}`)}
             >
-              <motion.span
-                className="flex items-center gap-2"
-                whileHover={{ x: 2 }}
-              >
-                <Mail className="h-4 w-4" />
-                Say Hello
-                <motion.div
-                  animate={{ x: [0, 5, 0] }}
-                  transition={{ duration: 1.5, repeat: Infinity }}
-                >
-                  👋
-                </motion.div>
-              </motion.span>
+              <Mail className="h-5 w-5 mr-2" />
+              Send Message
             </Button>
           </motion.div>
         </div>
