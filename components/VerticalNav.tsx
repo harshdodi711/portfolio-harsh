@@ -2,27 +2,13 @@
 
 import { usePathname } from "next/navigation";
 import { Link } from "next-view-transitions";
-import {
-  Home,
-  GraduationCap,
-  Briefcase,
-  Wrench,
-  FolderOpen,
-  ListTodo,
-  Mail,
-} from "lucide-react";
+
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
+import { navItems } from "@/lib/data";
 
-const navItems = [
-  { href: "/", label: "Home", icon: Home },
-  { href: "/education", label: "Education", icon: GraduationCap },
-  { href: "/experience", label: "Experience", icon: Briefcase },
-  { href: "/skills", label: "Skills", icon: Wrench },
-  { href: "/projects", label: "Projects", icon: FolderOpen },
-  { href: "/bucket-list", label: "Bucket List", icon: ListTodo },
-  { href: "/contact", label: "Contact", icon: Mail },
-];
+
+
 
 export function VerticalNav() {
   const pathname = usePathname();
@@ -38,7 +24,7 @@ export function VerticalNav() {
       >
         <div className="relative">
           {/* Dock Container */}
-          <div className="bg-[hsl(var(--card)_/_0.8)] backdrop-blur-xl rounded-[26px] p-2.5 border border-gold-500/20 shadow-[0_8px_32px_rgb(0_0_0_/_0.5)] relative overflow-hidden">
+          <div className="bg-[hsl(var(--card)_/_0.8)] backdrop-blur-xl rounded-2xl p-2.5 border border-gold-500/20 shadow-[0_8px_32px_rgb(0_0_0_/_0.5)] relative">
             {/* Navigation Items */}
             <nav className="flex flex-col items-center gap-1.5">
               {navItems.map((item, index) => {
@@ -69,6 +55,11 @@ export function VerticalNav() {
                       <Icon className={cn(
                         "h-[18px] w-[18px] transition-transform duration-300 group-hover:scale-110"
                       )} />
+
+                      {/* Tooltip */}
+                      <span className="absolute left-full ml-3 px-2.5 py-1 bg-[hsl(var(--card)_/_0.95)] backdrop-blur-xl text-xs font-medium text-foreground rounded-lg border border-gold-500/20 shadow-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-50">
+                        {item.label}
+                      </span>
 
                       {/* Active glow effect behind */}
                       {isActive && (

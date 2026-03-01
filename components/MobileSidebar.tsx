@@ -2,28 +2,14 @@
 
 import { usePathname } from "next/navigation";
 import { Link } from "next-view-transitions";
-import {
-  X,
-  Home,
-  GraduationCap,
-  Briefcase,
-  Wrench,
-  FolderOpen,
-  ListTodo,
-  Mail,
-} from "lucide-react";
+
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
-const navItems = [
-  { href: "/", label: "Home", icon: Home },
-  { href: "/education", label: "Education", icon: GraduationCap },
-  { href: "/experience", label: "Experience", icon: Briefcase },
-  { href: "/skills", label: "Skills", icon: Wrench },
-  { href: "/projects", label: "Projects", icon: FolderOpen },
-  { href: "/bucket-list", label: "Bucket List", icon: ListTodo },
-  { href: "/contact", label: "Contact", icon: Mail },
-];
+import { X } from "lucide-react";
+import { navItems } from "@/lib/data";
+
+
 
 interface MobileSidebarProps {
   isOpen: boolean;
@@ -70,7 +56,7 @@ export function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
       >
         {/* Header */}
         <div className="flex items-center justify-between p-4 sm:p-6 border-b border-gold-500/10">
-          <span className="font-semibold text-foreground text-base sm:text-lg">Navigation</span>
+          <span className="font-semibold text-foreground text-base sm:text-lg">HARSH DODIYA</span>
           <button
             onClick={onClose}
             className="p-3 text-muted-foreground hover:text-gold-500 rounded-lg hover:bg-gold-500/5 transition-colors tap-target"

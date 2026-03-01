@@ -1,5 +1,27 @@
 // Portfolio data for Harsh Nitesh Dodiya
 
+
+import {
+  X,
+  Home,
+  GraduationCap,
+  Briefcase,
+  Wrench,
+  FolderOpen,
+  ListTodo,
+  Mail,
+} from "lucide-react";
+
+export const navItems = [
+  { href: "/", label: "Home", icon: Home },
+  { href: "/education", label: "Education", icon: GraduationCap },
+  { href: "/experience", label: "Experience", icon: Briefcase },
+  // { href: "/skills", label: "Skills", icon: Wrench },
+  { href: "/projects", label: "Projects", icon: FolderOpen },
+  { href: "/bucket-list", label: "Bucket List", icon: ListTodo },
+//   { href: "/contact", label: "Contact", icon: Mail },
+];
+
 export const personalInfo = {
   name: "Harsh Nitesh Dodiya",
   title: "Full Stack Developer",
@@ -305,18 +327,12 @@ export const freelanceServices = {
 };
 
 export const bucketList = [
-  { id: 1, text: "Build an open-source project with 1000+ stars", completed: false },
-  { id: 2, text: "Speak at a major tech conference", completed: false },
-  { id: 3, text: "Contribute to React core or a major library", completed: false },
-  { id: 4, text: "Launch a successful SaaS product", completed: false },
-  { id: 5, text: "Write a technical book or comprehensive blog series", completed: false },
-  { id: 6, text: "Mentor 100+ developers", completed: false },
-  { id: 7, text: "Master cloud architecture (AWS/GCP/Azure)", completed: false },
-  { id: 8, text: "Contribute to Web standards or specifications", completed: false },
-  { id: 9, text: "Build a product that serves 10,000+ users", completed: false },
-  { id: 10, text: "Learn a new language (German/Japanese)", completed: false },
-  { id: 11, text: "Start a tech YouTube channel", completed: false },
-  { id: 12, text: "Participate in Google Summer of Code", completed: false },
+  { id: 1, text: "Start a Startup", completed: false },
+  { id: 2, text: "Launch a successful SaaS product", completed: false },
+  { id: 3, text: "Speak at a major tech conference", completed: false },
+  { id: 4, text: "Write a technical book or comprehensive blog series", completed: false },
+  { id: 5, text: "Get fit ", completed: false },
+  { id: 6, text: "Start a tech YouTube channel", completed: false },
 ];
 
 export const blogPosts = [

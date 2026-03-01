@@ -1,29 +1,23 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Playfair_Display, Inter } from "next/font/google";
+import { Plus_Jakarta_Sans, Outfit } from "next/font/google";
 import { ViewTransitions } from "next-view-transitions";
-import { GeometricBackground } from "@/components/GeometricBackground";
 import { PageTransition } from "@/components/PageTransition";
 import "./globals.css";
 
-// Primary font - Modern and clean for body text
-const inter = Inter({
-  variable: "--font-inter",
+// Primary font - Premium modern sans-serif for body text
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta-sans",
   subsets: ["latin"],
   display: "swap",
+  adjustFontFallback: true,
 });
 
-// Secondary font - Tech-focused alternative
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+// Secondary font - Geometric tech font for headings
+const outfit = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
   display: "swap",
-});
-
-// Luxury serif font - For headings and premium feel
-const playfairDisplay = Playfair_Display({
-  variable: "--font-playfair-display",
-  subsets: ["latin"],
-  display: "swap",
+  adjustFontFallback: true,
 });
 
 export const metadata: Metadata = {
@@ -54,8 +48,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className={`${inter.variable} ${spaceGrotesk.variable} ${playfairDisplay.variable} font-sans antialiased`}>
-        <GeometricBackground />
+      <body className={`${plusJakartaSans.variable} ${outfit.variable} font-sans antialiased`}>
         <ViewTransitions>
           <PageTransition>
             {children}
