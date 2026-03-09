@@ -4,22 +4,15 @@
 import {
   X,
   Home,
-  GraduationCap,
-  Briefcase,
-  Wrench,
+  User,
   FolderOpen,
-  ListTodo,
   Mail,
 } from "lucide-react";
 
 export const navItems = [
   { href: "/", label: "Home", icon: Home },
-  { href: "/education", label: "Education", icon: GraduationCap },
-  { href: "/experience", label: "Experience", icon: Briefcase },
-  // { href: "/skills", label: "Skills", icon: Wrench },
+  { href: "/about", label: "About", icon: User },
   { href: "/projects", label: "Projects", icon: FolderOpen },
-  { href: "/bucket-list", label: "Bucket List", icon: ListTodo },
-//   { href: "/contact", label: "Contact", icon: Mail },
 ];
 
 export const personalInfo = {
@@ -393,6 +386,5 @@ export const navSections = [
   { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
-  { id: "bucket-list", label: "Bucket List" },
   { id: "contact", label: "Contact" },
 ];
