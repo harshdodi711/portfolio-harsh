@@ -57,7 +57,7 @@ export default function RootLayout({
           <ViewTransitions>
             <PageTransition>
               <Navigation />
-              <div className="mt-28 sm:mt-32 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+              <div className="mt-28 sm:mt-32 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
                 {children}
               </div>
             </PageTransition>

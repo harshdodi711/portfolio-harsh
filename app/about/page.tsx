@@ -1,150 +1,162 @@
 "use client";
 
 import { personalInfo, education, experience, skills, accomplishments } from "@/lib/data";
-import { Calendar, Briefcase, GraduationCap, Award, Code2 } from "lucide-react";
+import { Calendar, Briefcase, GraduationCap, Award } from "lucide-react";
 
 export default function AboutPage() {
   return (
-    <div className="">
-      {/* Hero Section - Minimal */}
-      <div className="text-center mb-12 sm:mb-16">
-        <p className="text-[10px] font-medium text-muted-foreground uppercase tracking-widest mb-4">About</p>
-
-        <div className="relative inline-block mb-6">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-purple-500/20 rounded-full blur-3xl scale-150"></div>
-          <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-background/80 backdrop-blur-sm shadow-xl">
-            <img
-              src="/profile_linkedin.png"
-              alt={personalInfo.name}
-              className="w-full h-full object-cover"
-            />
+    <div className="flex items-center justify-center px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-xl mx-auto">
+        {/* Hero Section - Ultra Minimal */}
+        <div className="text-left space-y-4 sm:space-y-5 mb-12 sm:mb-16">
+          <p className="font-bold text-xl sm:text-2xl lg:text-3xl text-foreground tracking-tight">
+            <span>About</span>
+            <span className="block text-primary">Me</span>
+          </p>
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+            {personalInfo.bio}
+          </p>
+          <div className="flex gap-2 text-xs text-muted-foreground">
+            <span>{personalInfo.location}</span>
+            <span>•</span>
+            <a href={`mailto:${personalInfo.email}`} className="hover:text-foreground transition-colors">
+              {personalInfo.email}
+            </a>
           </div>
         </div>
 
-        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-3 font-display tracking-tight">
-          {personalInfo.name}
-        </h1>
-
-        <p className="text-xs sm:text-sm text-muted-foreground mb-6 max-w-lg mx-auto leading-relaxed">
-          {personalInfo.bio}
-        </p>
-
-        <div className="flex gap-3 justify-center text-[10px] text-muted-foreground">
-          <span>{personalInfo.location}</span>
-          <span>•</span>
-          <a href={`mailto:${personalInfo.email}`} className="hover:text-foreground transition-colors">
-            {personalInfo.email}
-          </a>
-        </div>
-      </div>
-
-      {/* Experience & Education - Minimal */}
-      <div className="grid md:grid-cols-2 gap-6 sm:gap-8 mb-12 sm:mb-16">
-        {/* Experience */}
-        <div>
-          <div className="flex items-center gap-2 mb-4">
-            <Briefcase className="w-4 h-4 text-primary" />
-            <h2 className="text-sm font-bold text-foreground uppercase tracking-wider">Experience</h2>
-          </div>
-
+        {/* Experience - Ultra Minimal */}
+        <div className="mb-12 sm:mb-16">
+          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-4">
+            Experience
+          </p>
           <div className="space-y-4">
-            {experience.map((job, index) => (
+            {experience.map((job) => (
               <div
                 key={job.id}
-                className="relative pl-4 pb-4 border-l border-border/40 last:pb-0"
+                className="group relative pl-6 pb-6 last:pb-0 border-l-2 border-border/20 hover:border-primary/40 transition-all"
               >
-                <div className="absolute left-0 top-1.5 w-1.5 h-1.5 bg-primary rounded-full"></div>
-                <h3 className="text-xs font-semibold text-foreground mb-0.5">{job.role}</h3>
-                <p className="text-[10px] text-primary font-medium mb-1">{job.company}</p>
-                <p className="text-[10px] text-muted-foreground flex items-center gap-1 mb-2">
-                  <Calendar className="w-2.5 h-2.5" />
-                  {job.period}
-                </p>
-                <p className="text-[10px] sm:text-[11px] text-muted-foreground leading-relaxed line-clamp-3">
-                  {job.description}
-                </p>
+                {/* Timeline Dot */}
+                <div className="absolute left-0 top-1.5 w-2 h-2 bg-primary rounded-full transform -translate-x-1/2 group-hover:scale-125 transition-transform"></div>
+
+                {/* Content */}
+                <div className="space-y-2">
+                  <div>
+                    <h3 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
+                      {job.role}
+                    </h3>
+                    <p className="text-xs text-primary font-medium">{job.company}</p>
+                  </div>
+
+                  <div className="flex items-center gap-2 text-[10px] text-muted-foreground">
+                    <span className="flex items-center gap-1">
+                      <Calendar className="w-3 h-3" />
+                      {job.period}
+                    </span>
+                    <span>•</span>
+                    <span>{job.location}</span>
+                  </div>
+
+                  <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3">
+                    {job.description}
+                  </p>
+
+                  {/* Technologies */}
+                  <div className="flex flex-wrap gap-1.5 pt-2">
+                    {job.technologies.slice(0, 4).map((tech) => (
+                      <span
+                        key={tech}
+                        className="text-[9px] px-1.5 py-0.5 bg-primary/5 text-primary rounded-md font-medium border border-primary/10"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Education */}
-        <div>
-          <div className="flex items-center gap-2 mb-4">
-            <GraduationCap className="w-4 h-4 text-primary" />
-            <h2 className="text-sm font-bold text-foreground uppercase tracking-wider">Education</h2>
-          </div>
-
+        {/* Education - Ultra Minimal */}
+        <div className="mb-12 sm:mb-16">
+          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-4">
+            Education
+          </p>
           <div className="space-y-4">
             {education.map((edu) => (
               <div
                 key={edu.id}
-                className="relative pl-4 pb-4 border-l border-border/40 last:pb-0"
+                className="group relative pl-6 pb-6 last:pb-0 border-l-2 border-border/20 hover:border-primary/40 transition-all"
               >
-                <div className="absolute left-0 top-1.5 w-1.5 h-1.5 bg-primary rounded-full"></div>
-                <h3 className="text-[11px] font-semibold text-foreground mb-0.5 leading-snug">{edu.degree}</h3>
-                <p className="text-[10px] text-foreground mb-1">{edu.institution}</p>
-                <div className="flex flex-wrap gap-2 text-[10px] text-muted-foreground">
-                  <span className="flex items-center gap-1">
-                    <Calendar className="w-2.5 h-2.5" />
-                    {edu.period}
-                  </span>
-                  {edu.cpga && (
+                {/* Timeline Dot */}
+                <div className="absolute left-0 top-1.5 w-2 h-2 bg-primary rounded-full transform -translate-x-1/2 group-hover:scale-125 transition-transform"></div>
+
+                {/* Content */}
+                <div className="space-y-1.5">
+                  <div>
+                    <h3 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors leading-snug">
+                      {edu.degree}
+                    </h3>
+                    <p className="text-xs text-foreground font-medium">{edu.institution}</p>
+                  </div>
+
+                  <div className="flex items-center gap-2 text-[10px] text-muted-foreground">
                     <span className="flex items-center gap-1">
-                      <Award className="w-2.5 h-2.5" />
-                      {edu.cpga}
+                      <Calendar className="w-3 h-3" />
+                      {edu.period}
                     </span>
+                    <span>•</span>
+                    <span>{edu.location}</span>
+                  </div>
+
+                  {(edu.cpga || edu.percentage) && (
+                    <div className="inline-flex items-center gap-1 text-[10px] text-primary font-medium bg-primary/5 px-2 py-0.5 rounded-md border border-primary/10">
+                      <Award className="w-2.5 h-2.5" />
+                      {edu.cpga || edu.percentage}
+                    </div>
                   )}
                 </div>
               </div>
             ))}
           </div>
         </div>
-      </div>
 
-      {/* Skills - Minimal */}
-      <div className="mb-12 sm:mb-16">
-        <div className="flex items-center gap-2 mb-4">
-          <Code2 className="w-4 h-4 text-primary" />
-          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider">Skills</h2>
+        {/* Skills - Ultra Minimal */}
+        <div className="mb-12 sm:mb-16">
+          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-4">
+            Skills
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {Object.entries(skills).slice(0, 4).flatMap(([category, skillList]) =>
+              skillList.slice(0, 5).map((skill) => (
+                <span
+                  key={skill.name}
+                  className="text-[10px] px-2 py-1 bg-primary/10 text-primary rounded-md font-medium"
+                >
+                  {skill.name}
+                </span>
+              ))
+            )}
+          </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {Object.entries(skills).slice(0, 4).map(([category, skillList]) => (
-            <div key={category} className="space-y-2">
-              <h3 className="text-[10px] font-medium text-muted-foreground uppercase">{category}</h3>
-              <div className="flex flex-wrap gap-1">
-                {skillList.slice(0, 5).map((skill) => (
-                  <span
-                    key={skill.name}
-                    className="text-[9px] px-1.5 py-0.5 bg-primary/10 text-primary rounded font-medium"
-                  >
-                    {skill.name}
-                  </span>
-                ))}
+        {/* Achievements - Ultra Minimal */}
+        <div className="mb-12 sm:mb-16">
+          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-4">
+            Achievements
+          </p>
+          <div className="space-y-3">
+            {accomplishments.slice(0, 4).map((accomplishment) => (
+              <div
+                key={accomplishment.id}
+                className="text-left"
+              >
+                <p className="text-xs font-semibold text-foreground">{accomplishment.title}</p>
+                <p className="text-[10px] text-muted-foreground">{accomplishment.organization} • {accomplishment.year}</p>
               </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Achievements - Minimal */}
-      <div>
-        <div className="flex items-center gap-2 mb-4">
-          <Award className="w-4 h-4 text-primary" />
-          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider">Achievements</h2>
-        </div>
-
-        <div className="grid sm:grid-cols-2 gap-3">
-          {accomplishments.slice(0, 4).map((accomplishment) => (
-            <div
-              key={accomplishment.id}
-              className="p-3 rounded-lg border border-border/30 bg-card/20 hover:border-primary/40 transition-all"
-            >
-              <h3 className="text-[11px] font-semibold text-foreground mb-1">{accomplishment.title}</h3>
-              <p className="text-[10px] text-muted-foreground">{accomplishment.organization} • {accomplishment.year}</p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </div>

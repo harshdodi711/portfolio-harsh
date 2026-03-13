@@ -367,6 +367,49 @@ export const blogPosts = [
   },
 ];
 
+export const testimonials = [
+  {
+    id: 1,
+    name: "Rahul Sharma",
+    role: "CEO, Internovo Ventures",
+    company: "Internovo Ventures",
+    avatar: "RS",
+    content: "Harsh delivered exceptional work on our CRM system. His attention to detail and technical expertise reduced our operational costs significantly. Highly recommended for any full-stack development work.",
+    rating: 5,
+    project: "Custom CRM System"
+  },
+  {
+    id: 2,
+    name: "Priya Patel",
+    role: "Product Manager",
+    company: "TechStart India",
+    avatar: "PP",
+    content: "Working with Harsh was a great experience. He built our real estate platform from scratch and delivered ahead of schedule. The platform has streamlined our entire property listing process.",
+    rating: 5,
+    project: "Real Estate Platform"
+  },
+  {
+    id: 3,
+    name: "Amit Kumar",
+    role: "Founder",
+    company: "FinTech Solutions",
+    avatar: "AK",
+    content: "The lender marketplace portal Harsh developed exceeded our expectations. The automated filtering system increased our team's efficiency by 50 users daily. Outstanding technical skills!",
+    rating: 5,
+    project: "Lender Marketplace"
+  },
+  {
+    id: 4,
+    name: "Sneha Reddy",
+    role: "CTO",
+    company: "StockAnalytics Pro",
+    avatar: "SR",
+    content: "Harsh's live stock screener reduced our data refresh time from 10 minutes to under 1 minute. This dramatic improvement helped our clients make better trading decisions and increased our profits by 20%.",
+    rating: 5,
+    project: "Stock Screener"
+  }
+];
+
 export const contactInfo = {
   email: "harsh.dodi@gmail.com",
   phone: "+91 7506549896",
