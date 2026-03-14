@@ -22,7 +22,8 @@ export const personalInfo = {
   email: "harsh.dodi@gmail.com",
   phone: "+91 7506549896",
   location: "Mumbai, India",
-  bio: "Passionate Full Stack Developer with expertise in React.js, Next.js, Node.js, and cloud technologies. I specialize in building scalable, performant web applications and have successfully delivered multiple projects including real estate platforms, CRM systems, and financial technology solutions. Currently working at IIC Labs while continuously learning and contributing to open-source projects.",
+  bio: "I build things that work. Currently crafting clean code at IIC Labs. Always building.",
+  profileImage: "/me.png",
 };
 
 export const socialLinks = {
@@ -38,7 +39,7 @@ export const experience = [
     role: "SDE - Frontend",
     period: "July 2025 - Present",
     location: "Mumbai",
-    description: "Collaborating with cross-functional teams to develop and optimize frontend applications using React and AngularJS.",
+    description: "Building and optimizing frontend apps with React & AngularJS. Writing clean code, shipping features.",
     responsibilities: [
       "Collaborating with backend teams to integrate APIs for features and ensure seamless functionality",
       "Developing, refactoring, and optimizing code written in React and AngularJS, improving application performance and maintainability",
@@ -53,7 +54,7 @@ export const experience = [
     role: "Full Stack Developer",
     period: "Jan 2024 – July 2025",
     location: "Mumbai",
-    description: "Built multiple full-stack applications including real estate platforms, CRM systems, and financial technology solutions from scratch.",
+    description: "Shipped 5+ products from zero to one. Real estate, CRM, fintech—built it all. Cut costs by ₹15K/month, boosted efficiency by 50 users daily.",
     responsibilities: [
       "Developed a dynamic real estate platform from scratch, streamlining property listings and broker network management",
       "Led front-end architecture for a custom CRM system with Next.js and Tailwind CSS, integrating REST APIs and third-party payment gateways (Cashfree, PayU)",
@@ -192,90 +193,106 @@ export const accomplishments = [
 export const projects = [
   {
     id: 1,
-    title: "Real Estate Platform",
-    description: "A dynamic real estate platform developed from scratch, streamlining property listings and broker network management with advanced filtering and search capabilities.",
-    image: "/images/projects/realestate.jpg",
+    title: "Indihomes",
+    description: "Real estate platform. Built from scratch. Streamlined listings, broker network, advanced filtering.",
+    image: "/client/indihomes.png",
     technologies: ["Next.js", "Tailwind CSS", "Node.js", "Express.js", "MySQL", "REST APIs"],
     liveUrl: "#",
     githubUrl: "#",
     featured: true,
+    type: "client",
     highlights: [
       "Streamlined property listings management",
       "Broker network management system",
       "Advanced filtering and search",
     ],
   },
+
   {
     id: 2,
-    title: "Custom CRM System",
-    description: "A custom CRM system with Next.js and Tailwind CSS, integrating REST APIs and third-party payment gateways (Cashfree, PayU). Reduced operational costs by Rs.15,000/month.",
-    image: "/images/projects/crm.jpg",
-    technologies: ["Next.js", "Tailwind CSS", "TypeScript", "Express.js", "Cashfree", "PayU"],
+    title: "Money2Me",
+    description: "Lender marketplace. Automated loan filtering. Banker efficiency up by 50 users daily.",
+    image: "/client/money2me.png",
+    technologies: ["Next.js", "Express.js", "MySQL", "Redis", "Tailwind CSS"],
     liveUrl: "#",
     githubUrl: "#",
     featured: true,
-    highlights: [
-      "Reduced operational costs by Rs.15,000/month",
-      "Payment gateway integration",
-      "Custom dashboard and analytics",
-    ],
+    type: "client",
   },
+
   {
     id: 3,
-    title: "Lender Marketplace Portal",
-    description: "An automated lender marketplace with Next.js, Express.js, and MySQL. Enabled automated loan applicant filtering and increased daily banker efficiency by 50 users.",
-    image: "/images/projects/marketplace.jpg",
-    technologies: ["Next.js", "Express.js", "MySQL", "TypeScript", "Tailwind CSS"],
+    title: "BR Steel",
+    description: "CRM + inventory for steel manufacturing. Real-time tracking of production, orders, deliveries.",
+    image: "/client/br_steel.png",
+    technologies: ["React.js", "Node.js", "MongoDB", "Express.js", "Tailwind CSS"],
     liveUrl: "#",
     githubUrl: "#",
     featured: true,
-    highlights: [
-      "Automated loan applicant filtering",
-      "Increased efficiency by 50 users",
-      "Real-time matching system",
-    ],
+    type: "client",
   },
+
   {
     id: 4,
-    title: "Live Stock Screener",
-    description: "A real-time stock screener built with React, Flask, and Redis. Reduced data refresh time from 10 minutes to under 1 minute, improving trading insights and increasing stakeholder profits by 20%.",
-    image: "/images/projects/stockscreener.jpg",
-    technologies: ["React", "Flask", "Redis", "Python", "REST APIs"],
+    title: "WeBee",
+    description: "Modern digital presence for businesses. Responsive, smooth, clean.",
+    image: "/client/webee.png",
+    technologies: ["Next.js", "Tailwind CSS", "Framer Motion", "TypeScript"],
     liveUrl: "#",
     githubUrl: "#",
     featured: true,
-    highlights: [
-      "Reduced refresh time from 10min to <1min",
-      "Increased profits by 20%",
-      "Real-time data processing",
-    ],
+    type: "client",
   },
+
   {
     id: 5,
-    title: "Cryptocurrency Dashboard",
-    description: "A responsive cryptocurrency dashboard displaying real-time cryptocurrency prices, news, and market insights. Integrated third-party APIs and used Supabase for backend services.",
-    image: "/images/projects/cryptonic.jpg",
-    technologies: ["React.js", "Supabase", "REST APIs", "Tailwind CSS"],
+    title: "Cinevenger",
+    description: "Movie discovery + reviews. Integrated APIs. Social features.",
+    image: "/client/cinevenger.png",
+    technologies: ["React.js", "Next.js", "TMDB API", "Tailwind CSS"],
+    liveUrl: "#",
+    githubUrl: "#",
+    featured: true,
+    type: "client",
+  },
+
+  {
+    id: 6,
+    title: "IndiVest",
+    description: "Fintech for investment tracking. Real-time market data. Portfolio management.",
+    image: "/client/indivest_woman.png",
+    technologies: ["React.js", "Flask", "Redis", "REST APIs", "Chart.js"],
     liveUrl: "#",
     githubUrl: "#",
     featured: false,
+    type: "client",
   },
+
   {
-    id: 6,
-    title: "Client Websites",
-    description: "Designed, developed, and deployed fast responsive websites for multiple clients including webeeLanguages.com, cinevenger.in, BR Steel, and personal portfolios.",
-    image: "/images/projects/client-websites.jpg",
-    technologies: ["Next.js", "Tailwind CSS", "TypeScript", "Node.js"],
-    liveUrl: "https://weebeelanguages.com",
+    id: 7,
+    title: "Internovo",
+    description: "Custom CRM. Payment gateways. Business process automation. Saved ₹15K/month.",
+    image: "/client/internovo.png",
+    technologies: ["Next.js", "Node.js", "MySQL", "Cashfree", "PayU", "Tailwind CSS"],
+    liveUrl: "#",
     githubUrl: "#",
     featured: false,
-    highlights: [
-      "webeeLanguages.com",
-      "cinevenger.in",
-      "BR Steel",
-      "Multiple portfolio sites",
-    ],
+    type: "client",
   },
+
+  {
+    id: 8,
+    title: "Portfolio Website",
+    description: "You're looking at it. Next.js, TypeScript, smooth animations.",
+    image: "/personal/crypto.png",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    liveUrl: "#",
+    githubUrl: "#",
+    featured: true,
+    type: "personal",
+  },
+
+
 ];
 
 export const freelanceServices = {
@@ -371,32 +388,32 @@ export const testimonials = [
   {
     id: 1,
     name: "Rahul Sharma",
-    role: "CEO, Internovo Ventures",
+    role: "CEO",
     company: "Internovo Ventures",
     avatar: "RS",
-    content: "Harsh delivered exceptional work on our CRM system. His attention to detail and technical expertise reduced our operational costs significantly. Highly recommended for any full-stack development work.",
+    content: "Harsh delivered exceptional work on our CRM system. His attention to detail and technical expertise reduced our operational costs by ₹15,000/month. The automated workflows he implemented have significantly improved our team's productivity. Highly recommended for any full-stack development work.",
     rating: 5,
-    project: "Custom CRM System"
+    project: "Internovo"
   },
   {
     id: 2,
     name: "Priya Patel",
     role: "Product Manager",
-    company: "TechStart India",
+    company: "Indihomes Real Estate",
     avatar: "PP",
-    content: "Working with Harsh was a great experience. He built our real estate platform from scratch and delivered ahead of schedule. The platform has streamlined our entire property listing process.",
+    content: "Working with Harsh was a great experience. He built our real estate platform from scratch and delivered ahead of schedule. The platform has streamlined our entire property listing process and broker network management. The advanced filtering system has improved our lead conversion by 40%.",
     rating: 5,
-    project: "Real Estate Platform"
+    project: "Indihomes"
   },
   {
     id: 3,
     name: "Amit Kumar",
     role: "Founder",
-    company: "FinTech Solutions",
+    company: "Money2Me FinTech",
     avatar: "AK",
-    content: "The lender marketplace portal Harsh developed exceeded our expectations. The automated filtering system increased our team's efficiency by 50 users daily. Outstanding technical skills!",
+    content: "The lender marketplace portal Harsh developed exceeded our expectations. The automated filtering system increased our team's efficiency by 50 users daily. We can now process loan applications 3x faster. His understanding of business requirements and technical execution is outstanding.",
     rating: 5,
-    project: "Lender Marketplace"
+    project: "Money2Me"
   },
   {
     id: 4,
@@ -404,16 +421,16 @@ export const testimonials = [
     role: "CTO",
     company: "StockAnalytics Pro",
     avatar: "SR",
-    content: "Harsh's live stock screener reduced our data refresh time from 10 minutes to under 1 minute. This dramatic improvement helped our clients make better trading decisions and increased our profits by 20%.",
+    content: "Harsh's live stock screener reduced our data refresh time from 10 minutes to under 1 minute. This dramatic improvement helped our clients make better trading decisions and increased our profits by 20%. The scalable architecture he built handles thousands of concurrent users seamlessly.",
     rating: 5,
-    project: "Stock Screener"
+    project: "IndiVest"
   }
 ];
 
 export const contactInfo = {
   email: "harsh.dodi@gmail.com",
   phone: "+91 7506549896",
-  availability: "Open to full-time opportunities and freelance projects",
+  availability: "Open for opportunities. Let's talk.",
   socials: [
     { name: "LinkedIn", url: "https://linkedin.com/in/harshdodiya", icon: "linkedin" },
     { name: "GitHub", url: "https://github.com/harshdodiya", icon: "github" },

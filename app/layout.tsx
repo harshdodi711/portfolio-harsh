@@ -1,28 +1,26 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Space_Grotesk, Manrope } from "next/font/google";
 import { ViewTransitions } from "next-view-transitions";
 import { PageTransition } from "@/components/PageTransition";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Navigation } from "@/components/Navigation";
 import "./globals.css";
 
-// Primary font - Clean modern sans-serif for body text
-const inter = Inter({
-  variable: "--font-inter",
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
+  variable: "--font-space-grotesk",
   display: "swap",
-  adjustFontFallback: true,
   weight: ["400", "500", "600", "700"],
 });
 
-// Secondary font - Bold geometric font for headings
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const manrope = Manrope({
   subsets: ["latin"],
+  variable: "--font-manrope",
   display: "swap",
-  adjustFontFallback: true,
   weight: ["400", "500", "600", "700"],
 });
+
+
 
 export const metadata: Metadata = {
   title: "Harsh Nitesh Dodiya | Full Stack Developer",
@@ -52,14 +50,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${spaceGrotesk.variable} font-sans antialiased`}>
-        <ThemeProvider defaultTheme="system" storageKey="portfolio-theme">
+      <body className={`${spaceGrotesk.variable} ${manrope.variable}`}>
+        <ThemeProvider defaultTheme="dark" storageKey="portfolio-theme">
           <ViewTransitions>
             <PageTransition>
               <Navigation />
-              <div className="mt-28 sm:mt-32 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+              <main className="pb-24">
                 {children}
-              </div>
+              </main>
             </PageTransition>
           </ViewTransitions>
         </ThemeProvider>

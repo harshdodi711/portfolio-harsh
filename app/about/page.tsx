@@ -1,164 +1,278 @@
 "use client";
 
-import { personalInfo, education, experience, skills, accomplishments } from "@/lib/data";
-import { Calendar, Briefcase, GraduationCap, Award } from "lucide-react";
+import {
+  personalInfo,
+  education,
+  experience,
+  skills,
+  accomplishments,
+} from "@/lib/data";
+import { Calendar, Award, MapPin } from "lucide-react";
+import {
+  FadeIn,
+  FadeInLeft,
+  StaggerContainer,
+  StaggerItem,
+  ScaleIn,
+} from "@/components/Animations";
+import { useInView } from "framer-motion";
+import { useRef, useEffect, useState } from "react";
 
 export default function AboutPage() {
   return (
-    <div className="flex items-center justify-center px-4 sm:px-6 lg:px-8">
-      <div className="w-full max-w-xl mx-auto">
-        {/* Hero Section - Ultra Minimal */}
-        <div className="text-left space-y-4 sm:space-y-5 mb-12 sm:mb-16">
-          <p className="font-bold text-xl sm:text-2xl lg:text-3xl text-foreground tracking-tight">
-            <span>About</span>
-            <span className="block text-primary">Me</span>
-          </p>
-          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-            {personalInfo.bio}
-          </p>
-          <div className="flex gap-2 text-xs text-muted-foreground">
-            <span>{personalInfo.location}</span>
-            <span>•</span>
-            <a href={`mailto:${personalInfo.email}`} className="hover:text-foreground transition-colors">
-              {personalInfo.email}
-            </a>
-          </div>
-        </div>
-
-        {/* Experience - Ultra Minimal */}
-        <div className="mb-12 sm:mb-16">
-          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-4">
-            Experience
-          </p>
-          <div className="space-y-4">
-            {experience.map((job) => (
-              <div
-                key={job.id}
-                className="group relative pl-6 pb-6 last:pb-0 border-l-2 border-border/20 hover:border-primary/40 transition-all"
-              >
-                {/* Timeline Dot */}
-                <div className="absolute left-0 top-1.5 w-2 h-2 bg-primary rounded-full transform -translate-x-1/2 group-hover:scale-125 transition-transform"></div>
-
-                {/* Content */}
-                <div className="space-y-2">
-                  <div>
-                    <h3 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
-                      {job.role}
-                    </h3>
-                    <p className="text-xs text-primary font-medium">{job.company}</p>
+    <div className="min-h-screen px-4 sm:px-6 lg:px-8 py-12">
+      <div className="w-full max-w-4xl mx-auto">
+        {/* Hero Section */}
+        <FadeIn duration={0.5}>
+          <div className="mb-20">
+            <div className="flex flex-col md:flex-row items-center md:items-center gap-8 md:gap-12">
+              {/* Content - Left on desktop */}
+              <div className="flex-1 order-2 md:order-1 text-center md:text-left">
+                <h1 className="text-4xl sm:text-5xl font-bold text-foreground mb-6">
+                  The <span className="text-primary">Story</span>
+                </h1>
+                <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-3xl mb-6">
+                  {personalInfo.bio}
+                </p>
+                <div className="flex flex-wrap gap-6 text-sm text-muted-foreground justify-center md:justify-start">
+                  <div className="flex items-center gap-2">
+                    <MapPin className="w-4 h-4" />
+                    <span>{personalInfo.location}</span>
                   </div>
-
-                  <div className="flex items-center gap-2 text-[10px] text-muted-foreground">
-                    <span className="flex items-center gap-1">
-                      <Calendar className="w-3 h-3" />
-                      {job.period}
-                    </span>
-                    <span>•</span>
-                    <span>{job.location}</span>
-                  </div>
-
-                  <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3">
-                    {job.description}
-                  </p>
-
-                  {/* Technologies */}
-                  <div className="flex flex-wrap gap-1.5 pt-2">
-                    {job.technologies.slice(0, 4).map((tech) => (
-                      <span
-                        key={tech}
-                        className="text-[9px] px-1.5 py-0.5 bg-primary/5 text-primary rounded-md font-medium border border-primary/10"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                  <div className="flex items-center gap-2">
+                    <a
+                      href={`mailto:${personalInfo.email}`}
+                      className="hover:text-foreground transition-colors"
+                    >
+                      {personalInfo.email}
+                    </a>
                   </div>
                 </div>
               </div>
-            ))}
+
+              {/* Profile Image - Right on desktop */}
+              <div className="w-48 h-48 md:w-64 md:h-96 lg:w-72 lg:h-auto rounded-2xl overflow-hidden ring-4 ring-primary/20 ring-offset-4 ring-offset-background flex-shrink-0 order-1 md:order-2">
+                <img
+                  src={personalInfo.profileImage || "/me.png"}
+                  alt={personalInfo.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
           </div>
-        </div>
+        </FadeIn>
 
-        {/* Education - Ultra Minimal */}
-        <div className="mb-12 sm:mb-16">
-          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-4">
-            Education
-          </p>
-          <div className="space-y-4">
-            {education.map((edu) => (
-              <div
-                key={edu.id}
-                className="group relative pl-6 pb-6 last:pb-0 border-l-2 border-border/20 hover:border-primary/40 transition-all"
-              >
-                {/* Timeline Dot */}
-                <div className="absolute left-0 top-1.5 w-2 h-2 bg-primary rounded-full transform -translate-x-1/2 group-hover:scale-125 transition-transform"></div>
+        {/* Experience */}
+        <FadeIn delay={0.1} duration={0.4}>
+          <div className="mb-20">
+            <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-10">
+              Where I've Worked
+            </h2>
+            <StaggerContainer staggerDelay={0.08}>
+              <div className="space-y-8">
+                {experience.map((job, index) => (
+                  <TimelineItem key={job.id} index={index}>
+                    <div className="group">
+                      {/* Content */}
+                      <div className="space-y-4">
+                        <div>
+                          <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors mb-1">
+                            {job.role}
+                          </h3>
+                          <p className="text-base text-primary font-semibold">
+                            {job.company}
+                          </p>
+                        </div>
 
-                {/* Content */}
-                <div className="space-y-1.5">
-                  <div>
-                    <h3 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors leading-snug">
-                      {edu.degree}
-                    </h3>
-                    <p className="text-xs text-foreground font-medium">{edu.institution}</p>
-                  </div>
+                        <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+                          <span className="flex items-center gap-2">
+                            <Calendar className="w-4 h-4" />
+                            {job.period}
+                          </span>
+                          <span className="flex items-center gap-2">
+                            <MapPin className="w-4 h-4" />
+                            {job.location}
+                          </span>
+                        </div>
 
-                  <div className="flex items-center gap-2 text-[10px] text-muted-foreground">
-                    <span className="flex items-center gap-1">
-                      <Calendar className="w-3 h-3" />
-                      {edu.period}
-                    </span>
-                    <span>•</span>
-                    <span>{edu.location}</span>
-                  </div>
+                        <p className="text-base text-muted-foreground leading-relaxed">
+                          {job.description}
+                        </p>
 
-                  {(edu.cpga || edu.percentage) && (
-                    <div className="inline-flex items-center gap-1 text-[10px] text-primary font-medium bg-primary/5 px-2 py-0.5 rounded-md border border-primary/10">
-                      <Award className="w-2.5 h-2.5" />
-                      {edu.cpga || edu.percentage}
+                        {/* Technologies */}
+                        <div className="flex flex-wrap gap-2 pt-1">
+                          {job.technologies.map((tech) => (
+                            <span
+                              key={tech}
+                              className="text-xs px-3 py-1.5 bg-primary/10 text-primary rounded-lg font-medium"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
                     </div>
-                  )}
-                </div>
+                  </TimelineItem>
+                ))}
               </div>
-            ))}
+            </StaggerContainer>
           </div>
-        </div>
+        </FadeIn>
 
-        {/* Skills - Ultra Minimal */}
-        <div className="mb-12 sm:mb-16">
-          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-4">
-            Skills
-          </p>
-          <div className="flex flex-wrap gap-1.5">
-            {Object.entries(skills).slice(0, 4).flatMap(([category, skillList]) =>
-              skillList.slice(0, 5).map((skill) => (
-                <span
-                  key={skill.name}
-                  className="text-[10px] px-2 py-1 bg-primary/10 text-primary rounded-md font-medium"
-                >
-                  {skill.name}
-                </span>
-              ))
-            )}
-          </div>
-        </div>
+        {/* Education */}
+        <FadeIn delay={0.2} duration={0.4}>
+          <div className="mb-20">
+            <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-10">
+              Education
+            </h2>
+            <StaggerContainer staggerDelay={0.08}>
+              <div className="space-y-8">
+                {education.map((edu, index) => (
+                  <TimelineItem key={edu.id} index={index}>
+                    <div className="group">
+                      {/* Content */}
+                      <div className="space-y-3">
+                        <div>
+                          <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors leading-snug mb-1">
+                            {edu.degree}
+                          </h3>
+                          <p className="text-base text-foreground font-semibold">
+                            {edu.institution}
+                          </p>
+                        </div>
 
-        {/* Achievements - Ultra Minimal */}
-        <div className="mb-12 sm:mb-16">
-          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-4">
-            Achievements
-          </p>
-          <div className="space-y-3">
-            {accomplishments.slice(0, 4).map((accomplishment) => (
-              <div
-                key={accomplishment.id}
-                className="text-left"
-              >
-                <p className="text-xs font-semibold text-foreground">{accomplishment.title}</p>
-                <p className="text-[10px] text-muted-foreground">{accomplishment.organization} • {accomplishment.year}</p>
+                        <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+                          <span className="flex items-center gap-2">
+                            <Calendar className="w-4 h-4" />
+                            {edu.period}
+                          </span>
+                          <span className="flex items-center gap-2">
+                            <MapPin className="w-4 h-4" />
+                            {edu.location}
+                          </span>
+                        </div>
+
+                        {(edu.cpga || edu.percentage) && (
+                          <div className="inline-flex items-center gap-2 text-sm text-primary font-semibold bg-primary/10 px-4 py-2 rounded-lg">
+                            <Award className="w-4 h-4" />
+                            {edu.cpga || edu.percentage}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </TimelineItem>
+                ))}
               </div>
-            ))}
+            </StaggerContainer>
           </div>
-        </div>
+        </FadeIn>
+
+        {/* Skills */}
+        <FadeIn delay={0.3} duration={0.4}>
+          <div className="mb-20">
+            <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-10">
+              Skills
+            </h2>
+            <StaggerContainer staggerDelay={0.05}>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {Object.entries(skills)
+                  .slice(0, 4)
+                  .map(([category, skillList]) => (
+                    <StaggerItem key={category}>
+                      <div>
+                        <h3 className="text-sm font-semibold text-foreground uppercase tracking-wide mb-4">
+                          {category}
+                        </h3>
+                        <div className="flex flex-wrap gap-2">
+                          {skillList.slice(0, 6).map((skill) => (
+                            <span
+                              key={skill.name}
+                              className="text-sm px-3 py-1.5 bg-primary/10 text-primary rounded-lg font-medium"
+                            >
+                              {skill.name}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </StaggerItem>
+                  ))}
+              </div>
+            </StaggerContainer>
+          </div>
+        </FadeIn>
+
+        {/* Achievements */}
+        <FadeIn delay={0.4} duration={0.4}>
+          <div className="mb-20">
+            <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-10">
+              Achievements
+            </h2>
+            <StaggerContainer staggerDelay={0.1}>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {accomplishments.map((accomplishment) => (
+                  <StaggerItem key={accomplishment.id}>
+                    <div className="p-6 rounded-xl border border-border/30 bg-gradient-to-br from-card/40 to-card/20 hover:border-primary/50 transition-all hover:shadow-lg">
+                      <div className="flex items-start gap-3 mb-2">
+                        <Award className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+                        <div>
+                          <p className="text-base font-semibold text-foreground mb-1">
+                            {accomplishment.title}
+                          </p>
+                          <p className="text-sm text-muted-foreground">
+                            {accomplishment.organization} •{" "}
+                            {accomplishment.year}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </StaggerItem>
+                ))}
+              </div>
+            </StaggerContainer>
+          </div>
+        </FadeIn>
       </div>
     </div>
   );
+}
+
+// Timeline Item Component with Progress Line
+function TimelineItem({
+  children,
+  index,
+}: {
+  children: React.ReactNode;
+  index: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: false, amount: 0.5 });
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    if (isInView) {
+      setProgress(1);
+    }
+  }, [isInView]);
+
+return (
+  <div ref={ref} className="relative pb-8">
+
+    {/* Progress Line */}
+    <div className="absolute left-2 top-5 bottom-0 w-[2px] -translate-x-1/2 bg-border/20">
+      <div
+        className="absolute top-0 left-0 w-full bg-primary transition-all duration-700"
+        style={{ height: `${progress * 100}%` }}
+      />
+    </div>
+
+    {/* Timeline Dot */}
+    <div className="absolute left-2 top-0 w-4 h-4 -translate-x-1/2 rounded-full bg-primary z-20"></div>
+
+    {/* Content */}
+    <div className="group relative pl-10">
+      {children}
+    </div>
+
+  </div>
+);
 }

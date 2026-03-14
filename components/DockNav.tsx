@@ -16,8 +16,11 @@ export function DockNav() {
   const pathname = usePathname();
 
   return (
-    <div className="fixed top-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-50">
-      <div className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2 sm:py-2.5 bg-background/90 backdrop-blur-md border border-border/50 rounded-full shadow-xl max-w-[95vw] sm:max-w-none overflow-x-auto">
+    <div className="fixed z-50
+      left-1/2 top-auto bottom-6 -translate-x-1/2
+      md:left-[12%] md:top-1/2 md:-translate-y-1/2 md:bottom-auto md:translate-x-0">
+      <div className="flex items-center gap-2 px-4 py-2.5 bg-background/90 backdrop-blur-md border border-border/50 rounded-3xl shadow-xl
+        md:flex-col md:px-3 md:py-2.5">
         {navItems.map((item) => {
           const isActive = pathname === item.href;
           const Icon = item.icon;
@@ -27,22 +30,21 @@ export function DockNav() {
               key={item.href}
               href={item.href}
               className={cn(
-                "flex items-center gap-1.5  px-3 py-2 rounded-full transition-all duration-300 whitespace-nowrap",
+                "flex items-center justify-center w-12 h-12 rounded-2xl transition-all duration-300",
                 isActive
-                  ? "bg-primary text-primary-foreground shadow-md scale-105"
-                  : "text-muted-foreground hover:bg-muted/50 hover:text-foreground hover:scale-105"
+                  ? "bg-primary text-primary-foreground shadow-md scale-110"
+                  : "text-muted-foreground hover:bg-muted/50 hover:text-foreground hover:scale-110"
               )}
               title={item.label}
             >
-              <Icon className="w-4 h-4  shrink-0" />
-              <span className="text-xs sm:text-sm font-medium hidden xs:inline">
-                {item.label}
-              </span>
+              <Icon className="w-5 h-5" />
             </Link>
           );
         })}
-        <div className="w-px h-5 sm:h-6 bg-border/50 mx-1" />
-        <ThemeToggle />
+        <div className=" bg-border/50 mx-1 md:mx-0 md:my-1" />
+        <div className="flex items-center justify-center w-12 h-12">
+          <ThemeToggle />
+        </div>
       </div>
     </div>
   );
