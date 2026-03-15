@@ -20,8 +20,8 @@ import { useRef, useEffect, useState } from "react";
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen px-4 sm:px-6 lg:px-8 py-12">
-      <div className="w-full max-w-4xl mx-auto">
+    <div className="min-h-screen px-4 sm:px-6 lg:px-8 py-20">
+      <div className="max-w-4xl mx-auto">
         {/* Hero Section */}
         <FadeIn duration={0.5}>
           <div className="mb-20">
@@ -51,7 +51,7 @@ export default function AboutPage() {
               </div>
 
               {/* Profile Image - Right on desktop */}
-              <div className="w-48 h-48 md:w-64 md:h-96 lg:w-72 lg:h-auto rounded-2xl overflow-hidden ring-4 ring-primary/20 ring-offset-4 ring-offset-background flex-shrink-0 order-1 md:order-2">
+              <div className="w-48 h-56 md:w-64 md:h-96 lg:w-72 lg:h-auto rounded-2xl overflow-hidden ring-4 ring-primary/20 ring-offset-4 ring-offset-background flex-shrink-0 order-1 md:order-2">
                 <img
                   src={personalInfo.profileImage || "/me.png"}
                   alt={personalInfo.name}
@@ -66,7 +66,7 @@ export default function AboutPage() {
         <FadeIn delay={0.1} duration={0.4}>
           <div className="mb-20">
             <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-10">
-              Where I've Worked
+              Experience
             </h2>
             <StaggerContainer staggerDelay={0.08}>
               <div className="space-y-8">
@@ -98,6 +98,14 @@ export default function AboutPage() {
                         <p className="text-base text-muted-foreground leading-relaxed">
                           {job.description}
                         </p>
+
+                        {job.responsibilities.map((item, index)=>{
+                          return (
+                            <p className="text-base text-muted-foreground leading-relaxed" key={index}>
+                          {item}
+                        </p>
+                          )
+                        })}
 
                         {/* Technologies */}
                         <div className="flex flex-wrap gap-2 pt-1">
@@ -152,10 +160,10 @@ export default function AboutPage() {
                           </span>
                         </div>
 
-                        {(edu.cpga || edu.percentage) && (
+                        {(edu.cgpa || edu.percentage) && (
                           <div className="inline-flex items-center gap-2 text-sm text-primary font-semibold bg-primary/10 px-4 py-2 rounded-lg">
                             <Award className="w-4 h-4" />
-                            {edu.cpga || edu.percentage}
+                            {edu.cgpa || edu.percentage}
                           </div>
                         )}
                       </div>

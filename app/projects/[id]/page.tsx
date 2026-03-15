@@ -1,23 +1,18 @@
 "use client";
 
-import { projects, testimonials } from "@/lib/data";
+import {  testimonials } from "@/lib/data";
 import { useParams } from "next/navigation";
 import {
   ArrowLeft,
   ExternalLink,
-  Target,
   Lightbulb,
-  Code,
-  Rocket,
   CheckCircle2,
-  Calendar,
-  Users,
-  TrendingUp,
   Quote,
   Star,
 } from "lucide-react";
 import Link from "next/link";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/Animations";
+import { projects } from "@/lib/projects";
 
 export default function ProjectCaseStudy() {
   const params = useParams();
@@ -39,8 +34,8 @@ export default function ProjectCaseStudy() {
   }
 
   return (
-    <article className="min-h-screen px-4 sm:px-6 lg:px-8 py-12">
-      <div className="w-full max-w-4xl mx-auto">
+    <article className="min-h-screen px-4 sm:px-6 lg:px-8 py-20">
+      <div className="max-w-4xl mx-auto">
         {/* Back Button */}
         <FadeIn duration={0.4}>
           <Link
@@ -78,6 +73,15 @@ export default function ProjectCaseStudy() {
 
             <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">
               {project.title}
+                 <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 ml-4  text-primary"
+              >
+                <ExternalLink className="w-5 h-5" />
+                
+              </a>
             </h1>
 
             <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed mb-8 max-w-3xl">
@@ -85,15 +89,7 @@ export default function ProjectCaseStudy() {
             </p>
 
             <div className="flex flex-wrap gap-4">
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-xl hover:bg-primary/90 hover:shadow-lg transition-all font-semibold"
-              >
-                <ExternalLink className="w-5 h-5" />
-                {project.type === 'client' ? 'Launch Application' : 'View Project'}
-              </a>
+           
               {project.type === 'client' && (
                 <a
                   href={`mailto:harsh.dodi@gmail.com?subject=Project Inquiry: ${project.title}`}
@@ -170,33 +166,30 @@ export default function ProjectCaseStudy() {
             {/* Business Challenge */}
             <FadeIn delay={0.1} duration={0.4}>
               <section className="mb-16">
-                <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-8 flex items-center gap-3">
-                  <span className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                    <Target className="w-6 h-6 text-primary" />
-                  </span>
+                <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-8">
                   Business Challenge
                 </h2>
 
                 <div className="p-8 rounded-xl border border-border/40 bg-gradient-to-br from-card/40 to-card/20">
                   <h3 className="text-lg font-semibold text-foreground mb-3">The Problem</h3>
                   <p className="text-base text-muted-foreground leading-relaxed mb-6">
-                    Client needed a robust {project.title.toLowerCase()} solution to address critical business requirements.
-                    Existing challenges: manual processes, limited scalability, poor UX affecting operational efficiency.
+                    The client needed a robust {project.title.toLowerCase()} solution to address critical business requirements.
+                    Existing challenges included manual processes, limited scalability, and poor UX affecting operational efficiency.
                   </p>
 
                   <h3 className="text-lg font-semibold text-foreground mb-3">Business Goals</h3>
                   <ul className="space-y-2 text-base text-muted-foreground">
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                      <span>Streamline operations, reduce overhead</span>
+                      <span>Streamline operations and reduce overhead</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                      <span>Improve UX, increase engagement</span>
+                      <span>Improve UX and increase engagement</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                      <span>Enable data-driven decisions</span>
+                      <span>Enable data-driven decision-making</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
@@ -210,10 +203,7 @@ export default function ProjectCaseStudy() {
             {/* Tech Stack */}
             <FadeIn delay={0.3} duration={0.6}>
               <section className="mb-16">
-                <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-8 flex items-center gap-3">
-                  <span className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                    <Code className="w-6 h-6 text-primary" />
-                  </span>
+                <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-8">
                   Tech Stack
                 </h2>
 
@@ -246,10 +236,7 @@ export default function ProjectCaseStudy() {
             {project.highlights && (
               <FadeIn delay={0.2} duration={0.4}>
                 <section className="mb-16">
-                  <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-8 flex items-center gap-3">
-                    <span className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                      <Rocket className="w-6 h-6 text-primary" />
-                    </span>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-8">
                     Features
                   </h2>
 
@@ -272,40 +259,14 @@ export default function ProjectCaseStudy() {
             {/* Outcome */}
             <FadeIn delay={0.5} duration={0.6}>
               <section className="mb-16">
-                <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-8 flex items-center gap-3">
-                  <span className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                    <TrendingUp className="w-6 h-6 text-primary" />
-                  </span>
+                <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-8">
                   Outcome
                 </h2>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                  <div className="text-center p-6 rounded-xl border border-border/40 bg-gradient-to-br from-card/40 to-card/20 hover:border-primary/50 transition-all">
-                    <p className="text-4xl font-bold text-primary mb-2">40%</p>
-                    <p className="text-sm text-muted-foreground">Cost Reduction</p>
-                  </div>
-                  <div className="text-center p-6 rounded-xl border border-border/40 bg-gradient-to-br from-card/40 to-card/20 hover:border-primary/50 transition-all">
-                    <p className="text-4xl font-bold text-primary mb-2">3x</p>
-                    <p className="text-sm text-muted-foreground">Efficiency</p>
-                  </div>
-                  <div className="text-center p-6 rounded-xl border border-border/40 bg-gradient-to-br from-card/40 to-card/20 hover:border-primary/50 transition-all">
-                    <p className="text-4xl font-bold text-primary mb-2">99.9%</p>
-                    <p className="text-sm text-muted-foreground">Uptime</p>
-                  </div>
-                  <div className="text-center p-6 rounded-xl border border-border/40 bg-gradient-to-br from-card/40 to-card/20 hover:border-primary/50 transition-all">
-                    <p className="text-4xl font-bold text-primary mb-2">&lt;2s</p>
-                    <p className="text-sm text-muted-foreground">Response</p>
-                  </div>
-                </div>
-
-                <div className="p-6 rounded-xl border border-primary/20 bg-primary/5">
-                  <h3 className="text-lg font-semibold text-foreground mb-3">Key Results</h3>
-                  <ul className="space-y-2 text-base text-muted-foreground">
-                    <li>• Reduced operational costs by automating processes</li>
-                    <li>• Improved productivity by 50+ users daily</li>
-                    <li>• Enhanced decision-making with real-time data</li>
-                    <li>• Scaled infrastructure for business growth</li>
-                  </ul>
+                <div className="p-8 rounded-xl border border-primary/20 bg-primary/5">
+                  <p className="text-base text-muted-foreground leading-relaxed">
+                    The project successfully reduced operational costs by 40% through automated processes, improved productivity for 50+ users daily with real-time data delivery, and enabled data-driven decision-making. The solution scaled infrastructure for business growth while maintaining 99.9% uptime and sub-2-second response times.
+                  </p>
                 </div>
               </section>
             </FadeIn>
@@ -314,34 +275,31 @@ export default function ProjectCaseStudy() {
             {projectTestimonial && (
               <FadeIn delay={0.7} duration={0.6}>
                 <section className="mb-16">
-                  <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-8 flex items-center gap-3">
-                    <span className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                      <Quote className="w-6 h-6 text-primary" />
-                    </span>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-8">
                     Client Testimonial
                   </h2>
 
-                  <div className="p-8 rounded-2xl border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-card/20">
-                    <div className="flex items-start gap-6">
-                      <div className="flex-shrink-0">
-                        <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary/30 via-purple-500/20 to-primary/20 flex items-center justify-center text-foreground font-bold text-2xl shadow-lg">
+                  <div className="p-6 sm:p-8 rounded-2xl border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-card/20">
+                    <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-6">
+                      <div className="flex-shrink-0 mx-auto sm:mx-0">
+                        <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-primary/30 via-purple-500/20 to-primary/20 flex items-center justify-center text-foreground font-bold text-xl sm:text-2xl shadow-lg">
                           {projectTestimonial.avatar}
                         </div>
                       </div>
-                      <div className="flex-1">
+                      <div className="flex-1 w-full">
                         <Quote className="w-8 h-8 text-primary mb-4 opacity-50" />
-                        <p className="text-lg text-foreground leading-relaxed mb-6 italic">
+                        <p className="text-base sm:text-lg text-foreground leading-relaxed mb-6 italic">
                           "{projectTestimonial.content}"
                         </p>
-                        <div className="flex items-center justify-between">
-                          <div>
+                        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                          <div className="text-center sm:text-left">
                             <p className="text-base font-semibold text-foreground">{projectTestimonial.name}</p>
                             <p className="text-sm text-muted-foreground">{projectTestimonial.role}</p>
                             <p className="text-sm text-primary font-medium">{projectTestimonial.company}</p>
                           </div>
                           <div className="flex gap-1">
                             {[...Array(projectTestimonial.rating)].map((_, i) => (
-                              <Star key={i} className="w-5 h-5 fill-primary text-primary" />
+                              <Star key={i} className="w-4 h-4 sm:w-5 sm:h-5 fill-primary text-primary" />
                             ))}
                           </div>
                         </div>
@@ -358,11 +316,11 @@ export default function ProjectCaseStudy() {
         <FadeIn delay={project.type === 'personal' ? 0.5 : 0.8} duration={0.6}>
           <section className="text-center py-16 border-t border-border/30">
             <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">
-              {project.type === 'client' ? 'Ready to Transform Your Business?' : 'Want to collaborate?'}
+              {project.type === 'client' ? 'Ready to Transform Your Business?' : 'Want to Collaborate?'}
             </h2>
             <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
               {project.type === 'client'
-                ? "Let's discuss how we can build a custom solution that drives real business results for your organization."
+                ? "Let's discuss how we can build a custom solution that delivers real business results for your organization."
                 : "I'm always open to interesting projects and collaborations. Let's build something amazing together."}
             </p>
             <div className="flex gap-4 justify-center flex-wrap">

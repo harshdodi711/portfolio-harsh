@@ -1,10 +1,11 @@
 "use client";
 
-import { projects } from "@/lib/data";
+
 import { ExternalLink, Github, ArrowRight, FolderOpen } from "lucide-react";
 import Link from "next/link";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/Animations";
+import { projects } from "@/lib/projects";
 
 function ProjectCard({ project }: { project: any }) {
   return (
@@ -12,28 +13,32 @@ function ProjectCard({ project }: { project: any }) {
       key={project.id}
       href={`/projects/${project.id}`}
       className="group block overflow-hidden rounded-2xl p-[3px] hover:shadow-2xl transition-all hover:-translate-y-2"
-      style={{
-        background: 'linear-gradient(135deg, hsl(var(--primary) / 0.5), hsl(280, 70%, 50% / 0.4), hsl(var(--primary) / 0.5))'
-      }}
     >
-      <div className="bg-background rounded-2xl h-full overflow-hidden">
-        {/* Project Image */}
-        <div className="aspect-video w-full relative overflow-hidden">
-          <img
-            src={project.image}
-            alt={project.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-          />
-        </div>
+      <div
+        className="bg-background rounded-2xl h-full overflow-hidden"
+        style={{
+          background: 'linear-gradient(135deg, hsl(var(--primary) / 0.5), hsl(280, 70%, 50% / 0.4), hsl(var(--primary) / 0.5))'
+        }}
+      >
+        <div className="bg-background rounded-2xl h-full overflow-hidden">
+          {/* Project Image */}
+          <div className="aspect-video w-full relative overflow-hidden">
+            <img
+              src={project.image}
+              alt={project.title}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+          </div>
 
-        {/* Project Content */}
-        <div className="p-6">
-          <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors mb-3">
-            {project.title}
-          </h3>
-          <p className="text-sm text-muted-foreground leading-relaxed">
-            {project.description}
-          </p>
+          {/* Project Content */}
+          <div className="p-6">
+            <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors mb-3">
+              {project.title}
+            </h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {project.description}
+            </p>
+          </div>
         </div>
       </div>
     </Link>
@@ -45,8 +50,8 @@ export default function ProjectsPage() {
   const personalProjects = projects.filter(project => project.type === "personal");
 
   return (
-    <div className="min-h-screen px-4 sm:px-6 lg:px-8 py-12">
-      <div className="w-full max-w-4xl mx-auto">
+    <div className="">
+      <div className="">
         {/* Header */}
         <FadeIn duration={0.5}>
           <header className="text-center mb-16">
@@ -61,8 +66,8 @@ export default function ProjectsPage() {
           <Tabs defaultValue="client" className="w-full">
             <div className="flex justify-center mb-8">
               <TabsList className="w-full max-w-md">
-                <TabsTrigger value="client">Client Work</TabsTrigger>
-                <TabsTrigger value="personal">Personal</TabsTrigger>
+                <TabsTrigger value="client">Client Projects</TabsTrigger>
+                <TabsTrigger value="personal">Personal Projects</TabsTrigger>
               </TabsList>
             </div>
 

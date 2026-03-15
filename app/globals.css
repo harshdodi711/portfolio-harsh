@@ -11,7 +11,7 @@
   --card-foreground: oklch(0.1450 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.1450 0 0);
-  --primary: oklch(62.583% 0.10698 190.783);
+  --primary: oklch(76.782% 0.12796 87.529);
   --primary-foreground: oklch(0.9850 0 0);
   --secondary: oklch(0.9700 0 0);
   --secondary-foreground: oklch(0.2050 0 0);
@@ -231,6 +231,211 @@
   /* Timeline Progress Line */
   .timeline-progress-line {
     position: relative;
+  }
+
+  /* Animated SVG Gradient Divider */
+  .animated-gradient-divider {
+    width: 100%;
+    height: 120px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .animated-gradient-divider svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Light mode gradient animation */
+  .light-mode-gradient stop {
+    animation: gradientShift 8s ease-in-out infinite;
+  }
+
+  .light-mode-gradient stop[style*="delay: 0s"],
+  .light-mode-gradient linearGradient stop:first-child {
+    animation-delay: 0s;
+  }
+
+  .light-mode-gradient linearGradient stop:nth-child(2) {
+    animation-delay: 2.67s;
+  }
+
+  .light-mode-gradient linearGradient stop:nth-child(3) {
+    animation-delay: 5.33s;
+  }
+
+  /* Dark mode gradient animation */
+  .dark-mode-gradient stop {
+    animation: darkGradientShift 8s ease-in-out infinite;
+  }
+
+  .dark-mode-gradient linearGradient stop:first-child {
+    animation-delay: 0s;
+  }
+
+  .dark-mode-gradient linearGradient stop:nth-child(2) {
+    animation-delay: 2.67s;
+  }
+
+  .dark-mode-gradient linearGradient stop:nth-child(3) {
+    animation-delay: 5.33s;
+  }
+
+  @keyframes gradientShift {
+    0%, 100% { stop-color: rgb(253, 224, 71); }
+    33% { stop-color: rgb(168, 85, 247); }
+    66% { stop-color: rgb(99, 102, 241); }
+  }
+
+  @keyframes darkGradientShift {
+    0%, 100% { stop-color: rgb(251, 146, 60); }
+    33% { stop-color: rgb(147, 51, 234); }
+    66% { stop-color: rgb(99, 102, 241); }
+  }
+
+  @keyframes gradientShift1 {
+    0%, 100% { stop-color: rgb(253, 224, 71); }
+    33% { stop-color: rgb(168, 85, 247); }
+    66% { stop-color: rgb(99, 102, 241); }
+  }
+
+  @keyframes gradientShift2 {
+    0%, 100% { stop-color: rgb(168, 85, 247); }
+    33% { stop-color: rgb(236, 72, 153); }
+    66% { stop-color: rgb(253, 224, 71); }
+  }
+
+  @keyframes gradientShift3 {
+    0%, 100% { stop-color: rgb(99, 102, 241); }
+    33% { stop-color: rgb(253, 224, 71); }
+    66% { stop-color: rgb(168, 85, 247); }
+  }
+
+  @keyframes darkGradientShift1 {
+    0%, 100% { stop-color: rgb(251, 146, 60); }
+    33% { stop-color: rgb(147, 51, 234); }
+    66% { stop-color: rgb(99, 102, 241); }
+  }
+
+  @keyframes darkGradientShift2 {
+    0%, 100% { stop-color: rgb(147, 51, 234); }
+    33% { stop-color: rgb(236, 72, 153); }
+    66% { stop-color: rgb(251, 146, 60); }
+  }
+
+  @keyframes darkGradientShift3 {
+    0%, 100% { stop-color: rgb(99, 102, 241); }
+    33% { stop-color: rgb(251, 146, 60); }
+    66% { stop-color: rgb(147, 51, 234); }
+  }
+
+  /* Wave animation */
+  .wave-path {
+    animation: waveFloat 6s ease-in-out infinite;
+  }
+
+  @keyframes waveFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  /* Hide dark mode gradient by default */
+  .dark-mode-gradient {
+    display: none;
+  }
+
+  /* Show dark mode gradient in dark mode */
+  .dark .dark-mode-gradient {
+    display: block;
+  }
+
+  .dark .light-mode-gradient {
+    display: none;
+  }
+
+  /* Awards Loader Animations */
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  /* Loading shimmer effect for cards */
+  .loading-shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 0%,
+      hsl(var(--accent)) 50%,
+      hsl(var(--muted)) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+  }
+
+  /* Glow effect for awards */
+  .awards-glow {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3),
+                0 0 40px hsl(var(--primary) / 0.2),
+                0 0 60px hsl(var(--primary) / 0.1);
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 20px hsl(var(--primary) / 0.3),
+                  0 0 40px hsl(var(--primary) / 0.2);
+    }
+    to {
+      box-shadow: 0 0 30px hsl(var(--primary) / 0.5),
+                  0 0 60px hsl(var(--primary) / 0.3),
+                  0 0 80px hsl(var(--primary) / 0.2);
+    }
+  }
+
+  /* Tooltip animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideInFromLeft {
+    from {
+      transform: translateX(-8px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  .animate-in {
+    animation-fill-mode: both;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  .slide-in-from-left-2 {
+    animation: slideInFromLeft 0.2s ease-out;
   }
 
 }
