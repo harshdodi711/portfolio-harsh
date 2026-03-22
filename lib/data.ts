@@ -27,9 +27,8 @@ export const personalInfo = {
 };
 
 export const socialLinks = {
-  linkedin: "https://linkedin.com/in/harshdodiya",
-  github: "https://github.com/harshdodiya",
-  twitter: "https://twitter.com/harshdodiya",
+  linkedin: "https://www.linkedin.com/in/harsh-dodiya-76882b196/",
+  github: "https://github.com/happy-harsh?tab=repositories"
 };
 
 export const experience = [

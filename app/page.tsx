@@ -22,7 +22,7 @@ import SvgWave from "@/components/SvgWave";
 import Testimonials from "@/components/Testimonials";
 
 export default function Home() {
-  const featuredProjects = projects.filter((p) => p.featured).slice(0, 3);
+  const featuredProjects = projects.filter((p) => p.featured);
 
   return (
     <div className="">

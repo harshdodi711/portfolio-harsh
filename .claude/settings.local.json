@@ -11,7 +11,8 @@
       "Bash(curl -s \"https://designbykarthik.framer.website/\" | grep -o 'class=\"[^\"]*\"' | head -n 50)",
       "Bash(tasklist | grep -i \"node\\\\|next\" | head -5)",
       "Bash(cd \"C:\\\\Users\\\\harsh\\\\Desktop\\\\TECH PROJECTS\\\\Final Portfolio\\\\portfolio\" && rm -rf .next && cat app/globals.css | head -10)",
-      "Bash(cd \"C:\\\\Users\\\\harsh\\\\Desktop\\\\TECH PROJECTS\\\\Final Portfolio\\\\portfolio\" && powershell -Command \"Remove-Item -Recurse -Force .next -ErrorAction SilentlyContinue\")"
+      "Bash(cd \"C:\\\\Users\\\\harsh\\\\Desktop\\\\TECH PROJECTS\\\\Final Portfolio\\\\portfolio\" && powershell -Command \"Remove-Item -Recurse -Force .next -ErrorAction SilentlyContinue\")",
+      "Bash(cd:*)"
     ]
   }
 }
