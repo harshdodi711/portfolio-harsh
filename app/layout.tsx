@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Manrope } from "next/font/google";
+import { Space_Grotesk, Manrope, Caveat, Fraunces } from "next/font/google";
 import { ViewTransitions } from "next-view-transitions";
 import { PageTransition } from "@/components/PageTransition";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -16,6 +16,20 @@ const spaceGrotesk = Space_Grotesk({
 const manrope = Manrope({
   subsets: ["latin"],
   variable: "--font-manrope",
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  variable: "--font-caveat",
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+});
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
   display: "swap",
   weight: ["400", "500", "600", "700"],
 });
@@ -50,7 +64,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${spaceGrotesk.variable} ${manrope.variable}`}>
+      <body className={`${spaceGrotesk.variable} ${manrope.variable} ${caveat.variable} ${fraunces.variable}`}>
         <ThemeProvider defaultTheme="dark" storageKey="portfolio-theme">
           <ViewTransitions>
             <PageTransition>

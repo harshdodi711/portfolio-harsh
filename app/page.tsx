@@ -35,10 +35,10 @@ export default function Home() {
             </h1>
             <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">
               I'm{" "}
-              <span className="text-primary">
+              <span className="text-primary ">
                 {personalInfo.name.split(" ")[0]}{" "}
               </span>
-              Dodiya
+              <span>Dodiya</span>
             </h1>
             <p className="text-base text-muted-foreground leading-relaxed max-w-2xl">
               Building products that matter.

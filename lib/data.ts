@@ -7,12 +7,14 @@ import {
   User,
   FolderOpen,
   Mail,
+  FileText,
 } from "lucide-react";
 
 export const navItems = [
   { href: "/", label: "Home", icon: Home },
   { href: "/about", label: "About", icon: User },
   { href: "/projects", label: "Projects", icon: FolderOpen },
+  { href: "/blog", label: "Blog", icon: FileText },
 ];
 
 export const personalInfo = {

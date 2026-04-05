@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { Home, User, FolderOpen } from "lucide-react";
+import { Home, User, FolderOpen, FileText } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useState } from "react";
@@ -11,6 +11,7 @@ const navItems = [
   { href: "/", label: "Home", icon: Home },
   { href: "/about", label: "About", icon: User },
   { href: "/projects", label: "Projects", icon: FolderOpen },
+  { href: "/blog", label: "Blog", icon: FileText },
 ];
 
 function NavItem({ item, isActive }: { item: typeof navItems[0]; isActive: boolean }) {
