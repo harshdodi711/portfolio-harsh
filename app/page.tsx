@@ -20,6 +20,7 @@ import {
 import { projects } from "@/lib/projects";
 import SvgWave from "@/components/SvgWave";
 import Testimonials from "@/components/Testimonials";
+import Image from "next/image";
 
 export default function Home() {
   const featuredProjects = projects.filter((p) => p.featured);
@@ -29,20 +30,30 @@ export default function Home() {
       <div className="">
         {/* Hero Section */}
         <FadeIn duration={0.5}>
-          <div className="mb-12">
-            <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">
-              Hey,
-            </h1>
-            <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">
-              I'm{" "}
-              <span className="text-primary ">
-                {personalInfo.name.split(" ")[0]}{" "}
-              </span>
-              <span>Dodiya</span>
-            </h1>
-            <p className="text-base text-muted-foreground leading-relaxed max-w-2xl">
-              Building products that matter.
-            </p>
+          <div className="flex justify-between items-center">
+            <div className="mb-12">
+              <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">
+                Hey,
+              </h1>
+              <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">
+                I'm{" "}
+                <span className="text-primary ">
+                  {personalInfo.name.split(" ")[0]}{" "}
+                </span>
+                <span>Dodiya</span>
+              </h1>
+              <p className="text-base text-muted-foreground leading-relaxed max-w-2xl">
+                Building products that matter.
+              </p>
+            </div>
+
+            <Image
+              src={"/HarshDodiya.png"}
+              alt="Harsh Dodiya"
+              width={200}
+              height={250}
+              className="opacity-10 hidden lg:block"
+            />
           </div>
         </FadeIn>
 

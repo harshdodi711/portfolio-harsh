@@ -7,7 +7,7 @@ import {
   skills,
   accomplishments,
 } from "@/lib/data";
-import { Calendar, Award, MapPin } from "lucide-react";
+import { Calendar, Award, MapPin, ArrowUpRight } from "lucide-react";
 import {
   FadeIn,
   FadeInLeft,
@@ -17,6 +17,8 @@ import {
 } from "@/components/Animations";
 import { useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 export default function AboutPage() {
   return (
@@ -27,13 +29,15 @@ export default function AboutPage() {
           <div className="mb-20">
             <div className="flex flex-col md:flex-row items-center md:items-center gap-8 md:gap-12">
               {/* Content - Left on desktop */}
-              <div className="flex-1 order-2 md:order-1 text-center md:text-left">
-                <h1 className="text-4xl sm:text-5xl font-bold text-foreground mb-6">
+              <div className="flex-1 order-2 md:order-1 text-center md:text-left space-y-6">
+                <h1 className="text-4xl sm:text-5xl font-bold text-foreground ">
                   The <span className="text-primary">Story</span>
                 </h1>
-                <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-3xl mb-6">
+
+                <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-3xl ">
                   {personalInfo.bio}
                 </p>
+
                 <div className="flex flex-wrap gap-6 text-sm text-muted-foreground justify-center md:justify-start">
                   <div className="flex items-center gap-2">
                     <MapPin className="w-4 h-4" />
@@ -48,6 +52,12 @@ export default function AboutPage() {
                     </a>
                   </div>
                 </div>
+
+                <Link href="https://drive.google.com/drive/folders/12mgpED1xGtnaMyKEeOLe1RkMUHQrJ59D?usp=drive_link" target="_blank" className="">
+                <Button className="cursor-pointer">
+                  <ArrowUpRight/>
+                  Get My Resume</Button>
+                </Link>
               </div>
 
               {/* Profile Image - Right on desktop */}
@@ -99,12 +109,15 @@ export default function AboutPage() {
                           {job.description}
                         </p>
 
-                        {job.responsibilities.map((item, index)=>{
+                        {job.responsibilities.map((item, index) => {
                           return (
-                            <p className="text-base text-muted-foreground leading-relaxed" key={index}>
-                          {item}
-                        </p>
-                          )
+                            <p
+                              className="text-base text-muted-foreground leading-relaxed"
+                              key={index}
+                            >
+                              {item}
+                            </p>
+                          );
                         })}
 
                         {/* Technologies */}
@@ -262,25 +275,21 @@ function TimelineItem({
     }
   }, [isInView]);
 
-return (
-  <div ref={ref} className="relative pb-8">
+  return (
+    <div ref={ref} className="relative pb-8">
+      {/* Progress Line */}
+      <div className="absolute left-2 top-5 bottom-0 w-[2px] -translate-x-1/2 bg-border/20">
+        <div
+          className="absolute top-0 left-0 w-full bg-primary transition-all duration-700"
+          style={{ height: `${progress * 100}%` }}
+        />
+      </div>
 
-    {/* Progress Line */}
-    <div className="absolute left-2 top-5 bottom-0 w-[2px] -translate-x-1/2 bg-border/20">
-      <div
-        className="absolute top-0 left-0 w-full bg-primary transition-all duration-700"
-        style={{ height: `${progress * 100}%` }}
-      />
+      {/* Timeline Dot */}
+      <div className="absolute left-2 top-0 w-4 h-4 -translate-x-1/2 rounded-full bg-primary z-20"></div>
+
+      {/* Content */}
+      <div className="group relative pl-10">{children}</div>
     </div>
-
-    {/* Timeline Dot */}
-    <div className="absolute left-2 top-0 w-4 h-4 -translate-x-1/2 rounded-full bg-primary z-20"></div>
-
-    {/* Content */}
-    <div className="group relative pl-10">
-      {children}
-    </div>
-
-  </div>
-);
+  );
 }
