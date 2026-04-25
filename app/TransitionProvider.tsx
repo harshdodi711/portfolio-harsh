@@ -1,14 +1,18 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, ReactNode } from "react";
 import { TransitionRouter } from "next-transition-router";
 import gsap from "gsap";
 
 const BLOCK_SIZE = 60;
 
-export default function TransitionProvider({ children }) {
-  const transitionGridRef = useRef(null);
-  const blocksRef = useRef([]);
+interface TransitionProviderProps {
+  children: ReactNode;
+}
+
+export default function TransitionProvider({ children }: TransitionProviderProps) {
+  const transitionGridRef = useRef<HTMLDivElement>(null);
+  const blocksRef = useRef<HTMLDivElement[]>([]);
 
   const createTransitionGrid = () => {
     if (!transitionGridRef.current) return;
