@@ -451,3 +451,20 @@
   }
 
 }
+
+.transition-grid {
+  position: fixed;
+  inset: 0;                /* top:0; right:0; bottom:0; left:0; */
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;    /* so it doesn't block clicks — set to auto if you want to block */
+  z-index: 9999;           /* ensure on top of other content while animating */
+  overflow: hidden;
+}
+
+.transition-block {
+  position: absolute;
+  background: var(--background);
+  box-shadow: 0 0 0 1px hsl(var(--border) / 0.1) inset;
+  will-change: opacity, transform;
+}

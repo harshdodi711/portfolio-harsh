@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Manrope, Caveat, Fraunces } from "next/font/google";
-import { ViewTransitions } from "next-view-transitions";
-import { PageTransition } from "@/components/PageTransition";
+import TransitionProvider from "@/app/TransitionProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Navigation } from "@/components/Navigation";
 import "./globals.css";
@@ -66,14 +65,12 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={`${spaceGrotesk.variable} ${manrope.variable} ${caveat.variable} ${fraunces.variable}`}>
         <ThemeProvider defaultTheme="dark" storageKey="portfolio-theme">
-          <ViewTransitions>
-            <PageTransition>
-              <Navigation />
-              <main className="pb-24 max-w-4xl mx-auto w-full min-h-screen px-4 sm:px-6 lg:px-8 py-12">
-                {children}
-              </main>
-            </PageTransition>
-          </ViewTransitions>
+          <TransitionProvider>
+            <Navigation />
+            <main className="pb-24 max-w-4xl mx-auto w-full min-h-screen px-4 sm:px-6 lg:px-8 py-12">
+              {children}
+            </main>
+          </TransitionProvider>
         </ThemeProvider>
       </body>
     </html>
