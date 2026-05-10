@@ -40,14 +40,11 @@ export const experience = [
     role: "SDE - Frontend",
     period: "July 2025 - Present",
     location: "Mumbai",
-    description: "Building and optimizing frontend applications with React & AngularJS. Writing clean code and shipping features.",
+    description: "",
     responsibilities: [
-      "Collaborating with backend teams to integrate APIs and ensure seamless functionality",
-      "Developing, refactoring, and optimizing code written in React and AngularJS, improving application performance and maintainability",
-      "Applying best coding practices, debugging, and resolving technical issues",
-      "Working in an agile environment with continuous integration and deployment",
+      "",
     ],
-    technologies: ["React.js", "AngularJS", "JavaScript", "TypeScript", "Git", "REST APIs"],
+    technologies: ["React.js", "AngularJS", "JavaScript", "TypeScript", "Git", "REST APIs","Sveltejs"],
   },
   {
     id: 2,

@@ -53,11 +53,11 @@ export default function AboutPage() {
                   </div>
                 </div>
 
-                <Link href="https://drive.google.com/drive/folders/12mgpED1xGtnaMyKEeOLe1RkMUHQrJ59D?usp=drive_link" target="_blank" className="">
+                {/* <Link href="https://drive.google.com/drive/folders/12mgpED1xGtnaMyKEeOLe1RkMUHQrJ59D?usp=drive_link" target="_blank" className="">
                 <Button className="cursor-pointer">
                   <ArrowUpRight/>
                   Get My Resume</Button>
-                </Link>
+                </Link> */}
               </div>
 
               {/* Profile Image - Right on desktop */}
