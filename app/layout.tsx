@@ -1,9 +1,20 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Manrope, Caveat, Fraunces } from "next/font/google";
+import {
+  Space_Grotesk,
+  Manrope,
+  Caveat,
+  Fraunces,
+} from "next/font/google";
+
+import Script from "next/script";
+
 import TransitionProvider from "@/app/TransitionProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Navigation } from "@/components/Navigation";
+
 import "./globals.css";
+
+import { Analytics } from "@vercel/analytics/next";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -33,12 +44,19 @@ const fraunces = Fraunces({
   weight: ["400", "500", "600", "700"],
 });
 
-
-
 export const metadata: Metadata = {
   title: "Harsh Nitesh Dodiya | Full Stack Developer",
-  description: "Full Stack Developer with expertise in React.js, Next.js, Node.js, and cloud technologies. Building scalable, performant web applications.",
-  keywords: ["Full Stack Developer", "React", "Next.js", "Node.js", "TypeScript", "MongoDB", "Portfolio"],
+  description:
+    "Full Stack Developer with expertise in React.js, Next.js, Node.js, and cloud technologies. Building scalable, performant web applications.",
+  keywords: [
+    "Full Stack Developer",
+    "React",
+    "Next.js",
+    "Node.js",
+    "TypeScript",
+    "MongoDB",
+    "Portfolio",
+  ],
   authors: [{ name: "Harsh Nitesh Dodiya" }],
   viewport: {
     width: "device-width",
@@ -47,11 +65,15 @@ export const metadata: Metadata = {
     userScalable: true,
   },
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0d1117" },
+    {
+      media: "(prefers-color-scheme: dark)",
+      color: "#0d1117",
+    },
   ],
   openGraph: {
     title: "Harsh Nitesh Dodiya | Full Stack Developer",
-    description: "Full Stack Developer with expertise in React.js, Next.js, Node.js, and cloud technologies.",
+    description:
+      "Full Stack Developer with expertise in React.js, Next.js, Node.js, and cloud technologies.",
     type: "website",
   },
 };
@@ -63,10 +85,37 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${spaceGrotesk.variable} ${manrope.variable} ${caveat.variable} ${fraunces.variable}`}>
-        <ThemeProvider defaultTheme="dark" storageKey="portfolio-theme">
+      <body
+        className={`${spaceGrotesk.variable} ${manrope.variable} ${caveat.variable} ${fraunces.variable}`}
+      >
+        {/* Google Analytics */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-XLX95L7YXB"
+          strategy="afterInteractive"
+        />
+
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+
+            gtag('js', new Date());
+            gtag('config', 'G-XLX95L7YXB');
+          `}
+        </Script>
+
+        <Analytics />
+
+        <ThemeProvider
+          defaultTheme="dark"
+          storageKey="portfolio-theme"
+        >
           <TransitionProvider>
             <Navigation />
+
             <main className="pb-24 max-w-4xl mx-auto w-full min-h-screen px-4 sm:px-6 lg:px-8 py-12">
               {children}
             </main>
