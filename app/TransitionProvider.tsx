@@ -4,7 +4,7 @@ import { useRef, useEffect, ReactNode } from "react";
 import { TransitionRouter } from "next-transition-router";
 import gsap from "gsap";
 
-const BLOCK_SIZE = 60;
+const BLOCK_SIZE = 48;
 
 interface TransitionProviderProps {
   children: ReactNode;
@@ -24,11 +24,12 @@ export default function TransitionProvider({ children }: TransitionProviderProps
     const gridWidth = window.innerWidth;
     const gridHeight = window.innerHeight;
 
-    const columns = Math.ceil(gridWidth / BLOCK_SIZE);
-    const rows = Math.ceil(gridHeight / BLOCK_SIZE) + 1;
+    // Anchor block edges on the viewport centre, matching the background grid.
+    const offsetX = gridWidth / 2 - Math.ceil(gridWidth / 2 / BLOCK_SIZE) * BLOCK_SIZE;
+    const offsetY = gridHeight / 2 - Math.ceil(gridHeight / 2 / BLOCK_SIZE) * BLOCK_SIZE;
 
-    const offsetX = (gridWidth - columns * BLOCK_SIZE) / 2;
-    const offsetY = (gridHeight - rows * BLOCK_SIZE) / 2;
+    const columns = Math.ceil((gridWidth - offsetX) / BLOCK_SIZE);
+    const rows = Math.ceil((gridHeight - offsetY) / BLOCK_SIZE);
 
     for (let row = 0; row < rows; row++) {
       for (let col = 0; col < columns; col++) {

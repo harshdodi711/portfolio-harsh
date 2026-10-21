@@ -11,6 +11,7 @@ import Script from "next/script";
 import TransitionProvider from "@/app/TransitionProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Navigation } from "@/components/Navigation";
+import GeometricBackground from "@/components/GeometricBackground";
 
 import "./globals.css";
 
@@ -108,6 +109,8 @@ export default function RootLayout({
         </Script>
 
         <Analytics />
+
+        <GeometricBackground />
 
         <ThemeProvider
           defaultTheme="dark"

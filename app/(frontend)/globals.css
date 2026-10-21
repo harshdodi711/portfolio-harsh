@@ -465,6 +465,5 @@
 .transition-block {
   position: absolute;
   background: var(--background);
-  box-shadow: 0 0 0 1px hsl(var(--border) / 0.1) inset;
   will-change: opacity, transform;
 }
