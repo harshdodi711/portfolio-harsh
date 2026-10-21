@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ProjectCaseStudy from "@/modules/projects/ProjectCaseStudy";
-import { getProfile, getProjectBySlug, getProjects } from "@/lib/cms";
+import { getProfile, getProjectBySlug } from "@/lib/cms";
 
 interface ProjectPageProps {
   params: Promise<{ id: string }>;
-}
-
-export async function generateStaticParams() {
-  const projects = await getProjects();
-  return projects.map((project) => ({ id: project.id }));
 }
 
 export async function generateMetadata({

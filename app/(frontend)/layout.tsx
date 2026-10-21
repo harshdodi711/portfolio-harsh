@@ -17,6 +17,10 @@ import "./globals.css";
 
 import { Analytics } from "@vercel/analytics/next";
 
+// Every page reads from Payload/MongoDB, so render at request time
+// instead of prerendering during `next build` (no DB needed to build).
+export const dynamic = "force-dynamic";
+
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-space-grotesk",
