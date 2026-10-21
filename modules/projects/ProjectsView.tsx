@@ -5,9 +5,9 @@ import { ExternalLink, Github, ArrowRight, FolderOpen } from "lucide-react";
 import Link from "next/link";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/Animations";
-import { projects } from "@/lib/projects";
+import type { Project } from "@/lib/types";
 
-function ProjectCard({ project }: { project: any }) {
+function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
       key={project.id}
@@ -45,7 +45,7 @@ function ProjectCard({ project }: { project: any }) {
   );
 }
 
-export default function ProjectsPage() {
+export default function ProjectsView({ projects }: { projects: Project[] }) {
   const clientProjects = projects.filter(project => project.type === "client");
   const personalProjects = projects.filter(project => project.type === "personal");
 

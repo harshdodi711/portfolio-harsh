@@ -1,34 +1,21 @@
 "use client";
 
-import { useParams } from "next/navigation";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { FadeIn } from "@/components/Animations";
-import { getProjectById } from "@/lib/projects";
+import type { Project } from "@/lib/types";
 import PersonalProjectPage from "@/modules/projects/PersonalProjectPage";
 import ClientProjectPage from "@/modules/projects/ClientProjectPage";
 
-export default function ProjectCaseStudy() {
-  const params = useParams();
-  const projectId = params.id as string;
-  const project = getProjectById(projectId);
+interface ProjectCaseStudyProps {
+  project: Project;
+  contactEmail: string;
+}
 
-  if (!project) {
-    return (
-      <div className="min-h-screen px-4 sm:px-6 lg:px-8 py-20 text-center">
-        <h1 className="text-2xl font-bold text-foreground mb-4">
-          Project not found
-        </h1>
-        <Link
-          href="/projects"
-          className="text-base text-primary hover:underline"
-        >
-          ← Back to Projects
-        </Link>
-      </div>
-    );
-  }
-
+export default function ProjectCaseStudy({
+  project,
+  contactEmail,
+}: ProjectCaseStudyProps) {
   return (
     <article className="">
       <div className="">
@@ -98,7 +85,7 @@ export default function ProjectCaseStudy() {
             </p>
             <div className="flex gap-4 justify-center flex-wrap">
               <a
-                href={`mailto:harsh.dodi@gmail.com?subject=${project.type === "client" ? "Business" : "Project"} Inquiry: ${project.title}`}
+                href={`mailto:${contactEmail}?subject=${project.type === "client" ? "Business" : "Project"} Inquiry: ${project.title}`}
                 className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-xl hover:bg-primary/90 hover:shadow-lg hover:scale-105 transition-all font-semibold"
               >
                 {project.type === "client"

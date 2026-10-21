@@ -1,14 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { getPublishedPosts, getAllTags } from "@/lib/blog-data";
+import type { BlogPost } from "@/lib/types";
 import BlogCard from "@/components/BlogCard";
 import { FadeIn, StaggerContainer } from "@/components/Animations";
 import { PenLine } from "lucide-react";
 
-export default function BlogPage() {
-  const posts = getPublishedPosts();
-  const allTags = getAllTags();
+export default function BlogView({ posts }: { posts: BlogPost[] }) {
+  const allTags = Array.from(new Set(posts.flatMap((post) => post.tags))).sort();
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
 
   const filteredPosts = selectedTag

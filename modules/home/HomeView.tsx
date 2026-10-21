@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  personalInfo,
-  socialLinks,
-  contactInfo,
-  testimonials,
-} from "@/lib/data";
+import type { Profile, Project, Testimonial } from "@/lib/types";
 import { ArrowRight, Star } from "lucide-react";
 import Link from "next/link";
 import {
@@ -17,14 +12,21 @@ import {
   ScaleIn,
 } from "@/components/Animations";
 
-import { projects } from "@/lib/projects";
 import SvgWave from "@/components/SvgWave";
 import Testimonials from "@/components/Testimonials";
 import Image from "next/image";
 
-export default function Home() {
-  const featuredProjects = projects.filter((p) => p.featured);
+interface HomeViewProps {
+  profile: Profile;
+  featuredProjects: Project[];
+  testimonials: Testimonial[];
+}
 
+export default function HomeView({
+  profile,
+  featuredProjects,
+  testimonials,
+}: HomeViewProps) {
   return (
     <div className="">
       <div className="">
@@ -38,9 +40,9 @@ export default function Home() {
               <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">
                 I'm{" "}
                 <span className="text-primary ">
-                  {personalInfo.name.split(" ")[0]}{" "}
+                  {profile.name.split(" ")[0]}{" "}
                 </span>
-                <span>Dodiya</span>
+                <span>{profile.name.split(" ").at(-1)}</span>
               </h1>
               <p className="text-base text-muted-foreground leading-relaxed max-w-2xl">
                 Building products that matter.
@@ -113,7 +115,7 @@ export default function Home() {
 
         {/* Testimonials */}
         <FadeIn delay={0.2} duration={0.4}>
-          <Testimonials />
+          <Testimonials testimonials={testimonials} />
         </FadeIn>
 
         {/* Contact Section */}
@@ -128,28 +130,32 @@ export default function Home() {
               </p>
               <div className="flex flex-wrap gap-4 justify-center items-center">
                 <a
-                  href={`mailto:${contactInfo.email}`}
+                  href={`mailto:${profile.email}`}
                   className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-xl hover:bg-primary/90 transition-all hover:shadow-lg hover:scale-105 font-semibold"
                 >
                   Get In Touch
                   <ArrowRight className="w-4 h-4" />
                 </a>
-                <a
-                  href={socialLinks.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-8 py-4 border-2 border-border rounded-xl hover:border-primary/50 hover:bg-muted/50 transition-all hover:scale-105 font-semibold"
-                >
-                  GitHub
-                </a>
-                <a
-                  href={socialLinks.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-8 py-4 border-2 border-border rounded-xl hover:border-primary/50 hover:bg-muted/50 transition-all hover:scale-105 font-semibold"
-                >
-                  LinkedIn
-                </a>
+                {profile.socials.github && (
+                  <a
+                    href={profile.socials.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-8 py-4 border-2 border-border rounded-xl hover:border-primary/50 hover:bg-muted/50 transition-all hover:scale-105 font-semibold"
+                  >
+                    GitHub
+                  </a>
+                )}
+                {profile.socials.linkedin && (
+                  <a
+                    href={profile.socials.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-8 py-4 border-2 border-border rounded-xl hover:border-primary/50 hover:bg-muted/50 transition-all hover:scale-105 font-semibold"
+                  >
+                    LinkedIn
+                  </a>
+                )}
               </div>
             </div>
           </div>

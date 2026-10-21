@@ -1,12 +1,12 @@
 "use client";
 
-import {
-  personalInfo,
-  education,
-  experience,
-  skills,
-  accomplishments,
-} from "@/lib/data";
+import type {
+  Achievement,
+  EducationItem,
+  ExperienceItem,
+  Profile,
+  SkillCategory,
+} from "@/lib/types";
 import { Calendar, Award, MapPin, ArrowUpRight } from "lucide-react";
 import {
   FadeIn,
@@ -20,7 +20,21 @@ import { useRef, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
-export default function AboutPage() {
+interface AboutViewProps {
+  profile: Profile;
+  experience: ExperienceItem[];
+  education: EducationItem[];
+  skills: SkillCategory[];
+  accomplishments: Achievement[];
+}
+
+export default function AboutView({
+  profile,
+  experience,
+  education,
+  skills,
+  accomplishments,
+}: AboutViewProps) {
   return (
     <div className="min-h-screen px-4 sm:px-6 lg:px-8 py-20">
       <div className="max-w-4xl mx-auto">
@@ -35,20 +49,22 @@ export default function AboutPage() {
                 </h1>
 
                 <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-3xl ">
-                  {personalInfo.bio}
+                  {profile.bio}
                 </p>
 
                 <div className="flex flex-wrap gap-6 text-sm text-muted-foreground justify-center md:justify-start">
-                  <div className="flex items-center gap-2">
-                    <MapPin className="w-4 h-4" />
-                    <span>{personalInfo.location}</span>
-                  </div>
+                  {profile.location && (
+                    <div className="flex items-center gap-2">
+                      <MapPin className="w-4 h-4" />
+                      <span>{profile.location}</span>
+                    </div>
+                  )}
                   <div className="flex items-center gap-2">
                     <a
-                      href={`mailto:${personalInfo.email}`}
+                      href={`mailto:${profile.email}`}
                       className="hover:text-foreground transition-colors"
                     >
-                      {personalInfo.email}
+                      {profile.email}
                     </a>
                   </div>
                 </div>
@@ -63,8 +79,8 @@ export default function AboutPage() {
               {/* Profile Image - Right on desktop */}
               <div className="w-48 h-56 md:w-64 md:h-96 lg:w-72 lg:h-auto rounded-2xl overflow-hidden ring-4 ring-primary/20 ring-offset-4 ring-offset-background flex-shrink-0 order-1 md:order-2">
                 <img
-                  src={personalInfo.profileImage || "/me.png"}
-                  alt={personalInfo.name}
+                  src={profile.profileImage || "/me.png"}
+                  alt={profile.name}
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -173,10 +189,10 @@ export default function AboutPage() {
                           </span>
                         </div>
 
-                        {(edu.cgpa || edu.percentage) && (
+                        {edu.score && (
                           <div className="inline-flex items-center gap-2 text-sm text-primary font-semibold bg-primary/10 px-4 py-2 rounded-lg">
                             <Award className="w-4 h-4" />
-                            {edu.cgpa || edu.percentage}
+                            {edu.score}
                           </div>
                         )}
                       </div>
@@ -196,27 +212,25 @@ export default function AboutPage() {
             </h2>
             <StaggerContainer staggerDelay={0.05}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {Object.entries(skills)
-                  .slice(0, 4)
-                  .map(([category, skillList]) => (
-                    <StaggerItem key={category}>
-                      <div>
-                        <h3 className="text-sm font-semibold text-foreground uppercase tracking-wide mb-4">
-                          {category}
-                        </h3>
-                        <div className="flex flex-wrap gap-2">
-                          {skillList.slice(0, 6).map((skill) => (
-                            <span
-                              key={skill.name}
-                              className="text-sm px-3 py-1.5 bg-primary/10 text-primary rounded-lg font-medium"
-                            >
-                              {skill.name}
-                            </span>
-                          ))}
-                        </div>
+                {skills.map((category) => (
+                  <StaggerItem key={category.name}>
+                    <div>
+                      <h3 className="text-sm font-semibold text-foreground uppercase tracking-wide mb-4">
+                        {category.name}
+                      </h3>
+                      <div className="flex flex-wrap gap-2">
+                        {category.skills.map((skill) => (
+                          <span
+                            key={skill}
+                            className="text-sm px-3 py-1.5 bg-primary/10 text-primary rounded-lg font-medium"
+                          >
+                            {skill}
+                          </span>
+                        ))}
                       </div>
-                    </StaggerItem>
-                  ))}
+                    </div>
+                  </StaggerItem>
+                ))}
               </div>
             </StaggerContainer>
           </div>

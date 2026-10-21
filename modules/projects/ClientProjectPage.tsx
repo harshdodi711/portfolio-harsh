@@ -3,19 +3,20 @@
 import React from "react";
 import { CheckCircle2, Star, Quote } from "lucide-react";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/Animations";
+import type { Project } from "@/lib/types";
 
-export default function ClientProjectPage({ project }: any) {
+export default function ClientProjectPage({ project }: { project: Project }) {
   return (
     <>
       {/* Business Requirements */}
-      {project.businessRequirement && project.businessRequirement.length > 0 && (
+      {project.businessRequirements.length > 0 && (
         <FadeIn delay={0.1} duration={0.4}>
           <section className="mb-16">
             <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-8">
               Business Requirements
             </h2>
             <ul className="space-y-2 text-base text-muted-foreground">
-              {project.businessRequirement.map((req: any, index: any) => (
+              {project.businessRequirements.map((req, index) => (
                 <li key={index} className="flex items-start gap-2">
                   <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                   <span>{req}</span>
@@ -41,7 +42,7 @@ export default function ClientProjectPage({ project }: any) {
       )}
 
       {/* Features */}
-      {project.highlights && (
+      {project.highlights.length > 0 && (
         <FadeIn delay={0.2} duration={0.4}>
           <section className="mb-16">
             <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-8">
@@ -50,7 +51,7 @@ export default function ClientProjectPage({ project }: any) {
 
             <StaggerContainer staggerDelay={0.08}>
               <div className="grid sm:grid-cols-2 gap-6">
-                {project.highlights.map((highlight: any, index: any) => (
+                {project.highlights.map((highlight, index) => (
                   <StaggerItem key={index}>
                     <div className="flex items-start gap-4 p-6 rounded-xl border border-border/40 bg-gradient-to-br from-card/40 to-card/20 hover:border-primary/50 transition-all">
                       <CheckCircle2 className="w-6 h-6 text-primary shrink-0 mt-0.5" />
@@ -65,7 +66,7 @@ export default function ClientProjectPage({ project }: any) {
       )}
 
       {/* Tech Stack */}
-      {project.technologies && (
+      {project.technologies.length > 0 && (
         <FadeIn delay={0.3} duration={0.6}>
           <section className="mb-16">
             <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-8">
@@ -73,7 +74,7 @@ export default function ClientProjectPage({ project }: any) {
             </h2>
 
             <div className="flex flex-wrap gap-2 mb-6">
-              {project.technologies.map((tech: any) => (
+              {project.technologies.map((tech) => (
                 <span
                   key={tech}
                   className="text-sm px-4 py-1.5 rounded-full bg-primary/10 text-primary font-medium border border-primary/20"
@@ -136,7 +137,7 @@ export default function ClientProjectPage({ project }: any) {
                       </p>
                     </div>
                     <div className="flex gap-1">
-                      {[...Array(project.testimonial.rating)].map((_: any, i: any) => (
+                      {[...Array(project.testimonial.rating)].map((_, i) => (
                         <Star
                           key={i}
                           className="w-4 h-4 sm:w-5 sm:h-5 fill-primary text-primary"

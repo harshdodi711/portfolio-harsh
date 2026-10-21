@@ -3,10 +3,16 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectCoverflow, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/effect-coverflow";
-import { testimonials } from "@/lib/data";
+import type { Testimonial } from "@/lib/types";
 import { Star } from "lucide-react";
 
-export default function Testimonials() {
+export default function Testimonials({
+  testimonials,
+}: {
+  testimonials: Testimonial[];
+}) {
+  if (testimonials.length === 0) return null;
+
   return (
     <div>
       <div className="mb-16">

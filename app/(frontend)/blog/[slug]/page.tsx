@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getPostBySlug, getAllSlugs } from "@/lib/blog-data";
+import { getPostBySlug, getPosts, getProfile } from "@/lib/cms";
 import { FadeIn } from "@/components/Animations";
 import { Calendar, Clock, ArrowLeft, Tag } from "lucide-react";
 import Link from "next/link";
@@ -10,27 +10,30 @@ interface BlogPostPageProps {
 }
 
 export async function generateStaticParams() {
-  const slugs = getAllSlugs();
-  return slugs.map((slug) => ({ slug }));
+  const posts = await getPosts();
+  return posts.map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
   const resolvedParams = await params;
-  const post = getPostBySlug(resolvedParams.slug);
+  const [post, profile] = await Promise.all([
+    getPostBySlug(resolvedParams.slug),
+    getProfile(),
+  ]);
 
   if (!post) {
     return { title: "Post Not Found" };
   }
 
   return {
-    title: `${post.title} | Harsh Nitesh Dodiya`,
+    title: `${post.title} | ${profile.name}`,
     description: post.excerpt,
   };
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const resolvedParams = await params;
-  const post = getPostBySlug(resolvedParams.slug);
+  const post = await getPostBySlug(resolvedParams.slug);
 
   if (!post) {
     notFound();
@@ -90,15 +93,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </FadeIn>
 
         {/* Featured Image */}
-        <FadeIn delay={0.2} duration={0.5}>
-          <div className="rounded-2xl overflow-hidden mb-12">
-            <img
-              src={post.image}
-              alt={post.title}
-              className="w-full h-64 sm:h-80 lg:h-96 object-cover"
-            />
-          </div>
-        </FadeIn>
+        {post.image && (
+          <FadeIn delay={0.2} duration={0.5}>
+            <div className="rounded-2xl overflow-hidden mb-12">
+              <img
+                src={post.image}
+                alt={post.title}
+                className="w-full h-64 sm:h-80 lg:h-96 object-cover"
+              />
+            </div>
+          </FadeIn>
+        )}
 
         {/* Content */}
         <FadeIn delay={0.3} duration={0.5}>

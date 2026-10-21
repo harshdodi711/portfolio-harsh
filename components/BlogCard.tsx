@@ -1,6 +1,6 @@
 "use client";
 
-import { BlogPost } from "@/lib/blog-data";
+import type { BlogPost } from "@/lib/types";
 import { Calendar, Clock, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { FadeIn, StaggerItem } from "@/components/Animations";

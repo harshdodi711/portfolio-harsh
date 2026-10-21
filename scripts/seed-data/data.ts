@@ -1,21 +1,4 @@
-// Portfolio data for Harsh Nitesh Dodiya
-
-
-import {
-  X,
-  Home,
-  User,
-  FolderOpen,
-  Mail,
-  FileText,
-} from "lucide-react";
-
-export const navItems = [
-  { href: "/", label: "Home", icon: Home },
-  { href: "/about", label: "About", icon: User },
-  { href: "/projects", label: "Projects", icon: FolderOpen },
-  { href: "/blog", label: "Blog", icon: FileText },
-];
+// Original static portfolio data. Only used by scripts/seed.ts to fill the CMS.
 
 export const personalInfo = {
   name: "Harsh Nitesh Dodiya",

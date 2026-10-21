@@ -7,8 +7,9 @@ import {
   StaggerContainer,
   StaggerItem,
 } from "@/components/Animations";
+import type { Project } from "@/lib/types";
 
-export default function PersonalProjectPage({ project }: any) {
+export default function PersonalProjectPage({ project }: { project: Project }) {
   return (
     <>
       {/* Simple Personal Project View */}
@@ -30,13 +31,13 @@ export default function PersonalProjectPage({ project }: any) {
         </section>
       </FadeIn>
 
-      {project.highlights && (
+      {project.highlights.length > 0 && (
         <FadeIn delay={0.15} duration={0.4}>
           <section className="mb-16">
             <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-8">Key Features</h2>
             <StaggerContainer staggerDelay={0.08}>
               <div className="grid sm:grid-cols-2 gap-6">
-                {project.highlights.map((highlight: any, index: any) => (
+                {project.highlights.map((highlight, index) => (
                   <StaggerItem key={index}>
                     <div className="flex items-start gap-4 p-6 rounded-xl border border-border/40 bg-gradient-to-br from-card/40 to-card/20 hover:border-primary/50 transition-all">
                       <CheckCircle2 className="w-6 h-6 text-primary shrink-0 mt-0.5" />
