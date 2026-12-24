@@ -11,6 +11,7 @@ import Script from "next/script";
 import TransitionProvider from "@/app/TransitionProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Navigation } from "@/components/Navigation";
+import NewVersionLink from "@/components/NewVersionLink";
 import GeometricBackground from "@/components/GeometricBackground";
 
 import "./globals.css";
@@ -121,6 +122,7 @@ export default function RootLayout({
           storageKey="portfolio-theme"
         >
           <TransitionProvider>
+            <NewVersionLink />
             <Navigation />
 
             <main className="pb-24 max-w-4xl mx-auto w-full min-h-screen px-4 sm:px-6 lg:px-8 py-12">

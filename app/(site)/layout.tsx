@@ -23,8 +23,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(person.url),
   title,
   description,
-  alternates: { canonical: "/" },
-  openGraph: { title, description, type: "website", url: "/" },
+  alternates: { canonical: "/new" },
+  openGraph: { title, description, type: "website", url: "/new" },
   twitter: { card: "summary_large_image", title, description },
 };
 

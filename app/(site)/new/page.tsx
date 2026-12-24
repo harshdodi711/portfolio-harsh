@@ -250,6 +250,9 @@ export default function Home() {
                 <Link href="/blog" prefetch={false}>Blog</Link>
               </li>
               <li>
+                <Link href="/" prefetch={false}>Old version</Link>
+              </li>
+              <li>
                 <a href={person.resume} download>
                   Resume
                 </a>
